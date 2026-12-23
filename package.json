@@ -1,0 +1,18 @@
+{
+  "name": "noor-erteash-app",
+  "version": "3.0.0",
+  "description": "نور و ارتعاش — اپلیکیشن قانون جذب، برنامه‌ریزی و چالش ۴۰ روزه شکرگذاری با نوتیفیکیشن پس‌زمینه اندروید",
+  "scripts": {
+    "prepare:android": "npx cap add android && node scripts/patch_android_manifest.mjs && npx cap sync android",
+    "sync:android": "node scripts/patch_android_manifest.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/local-notifications": "^6.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
