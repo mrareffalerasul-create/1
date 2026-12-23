@@ -29,6 +29,14 @@ jobs:
           mkdir -p www
           find . -maxdepth 1 ! -name '.' ! -name '..' ! -name '.git' ! -name '.github' ! -name 'www' -exec cp -r {} www/ \;
 
+      - name: Setup Icon and Splash Screen
+        run: |
+          mkdir -p assets
+          if [ -f "icon.png" ]; then cp icon.png assets/icon.png && cp icon.png assets/splash.png; fi
+          if [ -f "icon-512.png" ] && [ ! -f "assets/icon.png" ]; then cp icon-512.png assets/icon.png && cp icon-512.png assets/splash.png; fi
+          npm install @capacitor/splash-screen
+          npx -y @capacitor/assets generate --android
+          npx cap sync android
       - name: Install Capacitor and build Release APK
         run: |
           npm init -y
