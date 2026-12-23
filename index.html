@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#174B47" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>نور و ارتعاش — اپلیکیشن قانون جذب و برنامه‌ریزی روزانه</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'" />
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.tailwindcss.com/3.4.17';
+      s.async = true;
+      s.onload = function () {
+        if (typeof tailwind !== 'undefined') {
+          tailwind.config = {
+            theme: {
+              extend: {
+                fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif'] },
+                colors: {
+                  cream: 'var(--bg-main)',
+                  sand: 'var(--bg-soft)',
+                  gold: { 50: '#FDF9EC', 100: '#FAF0CC', 200: '#F4DF96', 400: '#E5B84B', 500: '#C89B3C', 600: '#A87D28', 700: '#855F1D' },
+                  sage: { 50: '#F2F8F6', 100: '#E1F0EC', 500: '#2A7F74', 600: '#1F6A60', 700: '#17524B' },
+                  ink: 'var(--text-ink)',
+                  muted: 'var(--text-muted)'
+                },
+                boxShadow: {
+                  soft: '0 8px 30px -8px rgba(30, 36, 48, 0.08)',
+                  gold: '0 10px 28px -8px rgba(200, 155, 60, 0.35)'
+                }
+              }
+            }
+          };
+        }
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+  <style>
+    :root,
+    html[data-theme="default"] {
+      --bg-main: #FAF8F5;
+      --bg-soft: #F3EFE8;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-input: #FAF8F5;
+      --border-card: rgba(200, 155, 60, 0.18);
+      --text-ink: #1E2430;
+      --text-muted: #5E6878;
+      --hero-bg: linear-gradient(135deg, #1E293B 0%, #174B47 55%, #27665E 100%);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --modal-bg: #FFFFFF;
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #0F172A;
+      --bg-soft: #1E293B;
+      --bg-card: rgba(30, 41, 59, 0.94);
+      --bg-input: #0F172A;
+      --border-card: rgba(229, 184, 75, 0.22);
+      --text-ink: #F8FAFC;
+      --text-muted: #94A3B8;
+      --hero-bg: linear-gradient(135deg, #0F172A 0%, #134E4A 55%, #1E3A5F 100%);
+      --nav-bg: rgba(15, 23, 42, 0.96);
+      --modal-bg: #1E293B;
+    }
+
+    html[data-theme="amethyst"] {
+      --bg-main: #F8F5FC;
+      --bg-soft: #EFE8F8;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-input: #FAF7FD;
+      --border-card: rgba(124, 58, 237, 0.16);
+      --text-ink: #241935;
+      --text-muted: #67587E;
+      --hero-bg: linear-gradient(135deg, #2E1065 0%, #5B21B6 55%, #7C3AED 100%);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --modal-bg: #FFFFFF;
+    }
+
+    html[data-theme="rose"] {
+      --bg-main: #FDF7F7;
+      --bg-soft: #F7EAEB;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-input: #FEF9F9;
+      --border-card: rgba(190, 24, 93, 0.16);
+      --text-ink: #2E1A22;
+      --text-muted: #785B66;
+      --hero-bg: linear-gradient(135deg, #4C0519 0%, #881337 55%, #BE185D 100%);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --modal-bg: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-ink);
+      font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+    }
+    .modal-surface {
+      background: var(--modal-bg);
+      color: var(--text-ink);
+    }
+    .mobile-nav-surface {
+      background: var(--nav-bg);
+    }
+    .hero-gradient {
+      background: var(--hero-bg);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4A43C 0%, #B78524 100%);
+    }
+    .principle-gradient-1 {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    }
+    .principle-gradient-2 {
+      background: linear-gradient(135deg, #17524B 0%, #2A7F74 100%);
+    }
+    .principle-gradient-3 {
+      background: linear-gradient(135deg, #855F1D 0%, #C89B3C 100%);
+    }
+    .principle-gradient-4 {
+      background: linear-gradient(135deg, #881337 0%, #BE185D 100%);
+    }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] select {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: rgba(229, 184, 75, 0.28) !important;
+    }
+    html[data-theme="dark"] .bg-white {
+      background-color: #1E293B;
+    }
+    html[data-theme="dark"] .bg-gold-50,
+    html[data-theme="dark"] .bg-gold-50\/80,
+    html[data-theme="dark"] .bg-gold-50\/90,
+    html[data-theme="dark"] .bg-gold-50\/70 {
+      background-color: rgba(200, 155, 60, 0.14);
+    }
+    html[data-theme="dark"] .bg-sage-50,
+    html[data-theme="dark"] .bg-sage-50\/70,
+    html[data-theme="dark"] .bg-sage-50\/80 {
+      background-color: rgba(42, 127, 116, 0.16);
+    }
+    html[data-theme="dark"] .bg-rose-50,
+    html[data-theme="dark"] .bg-indigo-50,
+    html[data-theme="dark"] .bg-amber-50,
+    html[data-theme="dark"] .bg-slate-100,
+    html[data-theme="dark"] .bg-slate-100\/80 {
+      background-color: rgba(148, 163, 184, 0.14);
+    }
+    html[data-theme="dark"] .text-gold-700 {
+      color: #F4DF96;
+    }
+    html[data-theme="dark"] .text-sage-700,
+    html[data-theme="dark"] .text-sage-600 {
+      color: #5EEAD4;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse {
+      animation: pulseRing 1.5s infinite;
+    }
+    @keyframes alarmShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-8deg); }
+      80% { transform: rotate(8deg); }
+    }
+    .alarm-bell-anim {
+      animation: alarmShake 0.65s ease-in-out infinite;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    textarea, input, select {
+      font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+    }
+
+    /* Offline-first base layout & utility fallback (ensures instant mobile load even without CDN) */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .block { display: block; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .bottom-0 { bottom: 0; }
+    .top-3 { top: 0.75rem; }
+    .left-3 { left: 0.75rem; }
+    .top-4 { top: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-10 { z-index: 10; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-white { color: #ffffff; }
+    .text-ink { color: var(--text-ink); }
+    .text-muted { color: var(--text-muted); }
+    .bg-cream { background-color: var(--bg-main); }
+    .bg-sand { background-color: var(--bg-soft); }
+    .bg-white { background-color: #ffffff; }
+    .bg-sage-600 { background-color: #1F6A60; }
+    .bg-sage-50 { background-color: #F2F8F6; }
+    .bg-gold-50 { background-color: #FDF9EC; }
+    .bg-gold-100 { background-color: #FAF0CC; }
+    .bg-gold-400 { background-color: #E5B84B; }
+    .bg-gold-500 { background-color: #C89B3C; }
+    .bg-rose-50 { background-color: #FFF1F2; }
+    .bg-rose-600 { background-color: #E11D48; }
+    .bg-indigo-600 { background-color: #4F46E5; }
+    .bg-amber-600 { background-color: #D97706; }
+    .text-gold-600 { color: #A87D28; }
+    .text-gold-700 { color: #855F1D; }
+    .text-sage-600 { color: #1F6A60; }
+    .text-sage-700 { color: #17524B; }
+    .text-rose-600 { color: #E11D48; }
+    .text-rose-700 { color: #BE123C; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; border-color: var(--border-card); }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pb-24 { padding-bottom: 6rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .h-3 { height: 0.75rem; } .w-3 { width: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; } .w-3\.5 { width: 0.875rem; }
+    .h-4 { height: 1rem; } .w-4 { width: 1rem; }
+    .h-5 { height: 1.25rem; } .w-5 { width: 1.25rem; }
+    .h-6 { height: 1.5rem; } .w-6 { width: 1.5rem; }
+    .h-8 { height: 2rem; } .w-8 { width: 2rem; }
+    .h-10 { height: 2.5rem; } .w-10 { width: 2.5rem; }
+    .h-11 { height: 2.75rem; } .w-11 { width: 2.75rem; }
+    .h-16 { height: 4rem; } .w-16 { width: 4rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1.15rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .cursor-pointer { cursor: pointer; }
+    button { border: none; background: transparent; font-family: inherit; }
+    @media (min-width: 1024px) {
+      .lg\:flex { display: flex !important; }
+      .lg\:hidden { display: none !important; }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:w-64 { width: 16rem; }
+      .lg\:gap-6 { gap: 1.5rem; }
+      .lg\:p-6 { padding: 1.5rem; }
+      .lg\:px-0 { padding-left: 0; padding-right: 0; }
+      .lg\:pt-0 { padding-top: 0; }
+      .lg\:pb-8 { padding-bottom: 2rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream text-ink pb-24 lg:pb-8">
+
+  <!-- Opening Positive Affirmation Modal (always leads to Home) -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm transition-opacity duration-300">
+    <div class="modal-surface relative w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold-200 text-center animate-fade-up">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-50 text-gold-600 shadow-inner">
+        <i data-lucide="sparkles" class="h-8 w-8"></i>
+      </div>
+      <span class="inline-block rounded-full bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-600 mb-3">
+        پیام مثبت امروز برای تو
+      </span>
+      <p id="welcome-quote-text" class="text-lg sm:text-xl font-bold leading-relaxed text-ink mb-6">
+        من در هماهنگی کامل با فراوانی، آرامش و زیبایی‌های جهان هستم و هر روز اتفاقات شگفت‌انگیز را جذب می‌کنم.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button id="welcome-close-btn" type="button" class="gold-gradient text-white font-semibold px-6 py-3 rounded-xl shadow-gold hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="sun" class="h-4 w-4"></i>
+          ورود به صفحه خانه
+        </button>
+        <button id="welcome-next-quote-btn" type="button" class="bg-sand text-ink font-medium px-4 py-3 rounded-xl hover:bg-gold-100/70 transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+          جمله دیگر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Alarm Ringing Modal -->
+  <div id="alarm-ring-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="modal-surface w-full max-w-sm rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-gold-400 text-center animate-fade-up">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold-100 text-gold-700 alarm-bell-anim">
+        <i data-lucide="bell-ring" class="h-8 w-8"></i>
+      </div>
+      <span id="alarm-ring-badge" class="inline-block rounded-full bg-sage-50 px-3 py-1 text-xs font-bold text-sage-700 mb-2">یادآوری زمان‌بندی‌شده</span>
+      <h3 id="alarm-ring-title" class="text-lg font-extrabold text-ink mb-2">زمان انجام برنامه رسید!</h3>
+      <p id="alarm-ring-body" class="text-sm text-muted leading-relaxed mb-6"></p>
+      <div class="flex flex-col gap-2.5">
+        <button id="alarm-stop-btn" type="button" class="w-full gold-gradient text-white font-bold py-3 rounded-xl shadow-gold hover:opacity-95 transition cursor-pointer">
+          توقف زنگ و انجام دادن ✨
+        </button>
+        <button id="alarm-snooze-btn" type="button" class="w-full bg-sand hover:bg-gold-100/70 text-ink font-semibold py-2.5 rounded-xl transition cursor-pointer text-sm">
+          یادآوری ۵ دقیقه بعد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21-Day Abundance Epic Celebration Modal -->
+  <div id="abundance-celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="modal-surface relative w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-gold-400 text-center animate-fade-up overflow-hidden">
+      <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl gold-gradient text-white shadow-gold">
+        <i data-lucide="trophy" class="h-10 w-10"></i>
+      </div>
+      <span class="inline-block rounded-full bg-gold-100 px-3.5 py-1 text-xs font-extrabold text-gold-700 mb-2">
+        شاهکار ۲۱ روزه کامل شد!
+      </span>
+      <h3 class="text-2xl font-black text-ink mb-3">تبریک فوق‌العاده به تو قهرمان فراوانی! ✨👑</h3>
+      <p class="text-sm text-muted leading-relaxed mb-4">
+        تو ۲۱ روز متوالی ذهنت را روی ثروت، لذت و جریان بی‌پایان نعمت تنظیم کردی و در مجموع
+        <strong class="text-gold-600 font-extrabold">۵۲۵ میلیون تومان</strong>
+        انرژی فراوانی را با حس واقعی تجربه کردی! از امروز ذهن تو آهنربای فرصت‌های طلایی و برکت‌های شگفت‌انگیز است.
+      </p>
+      <div class="rounded-2xl bg-gold-50 border border-gold-200 p-3.5 mb-5 text-xs font-bold text-gold-700 leading-relaxed">
+        «توجه تو باور فراوانی را در وجودت ساخت؛ آماده دریافت معجزه‌های واقعی در زندگی‌ات باش!»
+      </div>
+      <button id="celebration-close-btn" type="button" class="w-full gold-gradient text-white font-bold py-3 rounded-xl shadow-gold hover:opacity-95 transition cursor-pointer">
+        دریافت انرژی و ادامه مسیر 🌟
+      </button>
+    </div>
+  </div>
+
+  <!-- In-page Confirmation Modal (for Reset 21-Day or 40-Day Game) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-surface w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-gold-200 text-center animate-fade-up">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+        <i data-lucide="rotate-ccw" class="h-6 w-6"></i>
+      </div>
+      <h3 id="confirm-modal-title" class="text-lg font-bold text-ink mb-2">شروع مجدد بازی؟</h3>
+      <p id="confirm-modal-desc" class="text-sm text-muted leading-relaxed mb-6">
+        با شروع مجدد، پیشرفت دوره قبلی پاک می‌شود و می‌توانید دوره جدید را از روز اول آغاز کنید.
+      </p>
+      <div class="flex gap-2.5">
+        <button id="confirm-reset-yes" type="button" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-xl transition cursor-pointer">
+          بله، از اول شروع کن
+        </button>
+        <button id="confirm-reset-no" type="button" class="flex-1 bg-sand hover:bg-slate-200 text-ink font-medium py-2.5 rounded-xl transition cursor-pointer">
+          انصراف
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 40-Day Gratitude Suggestion Guide Popup -->
+  <div id="g40-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="modal-surface relative w-full max-w-md max-h-[85vh] flex flex-col rounded-3xl p-5 sm:p-6 shadow-2xl border border-gold-200 animate-fade-up">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gold-200/50">
+        <div class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gold-50 text-gold-600">
+            <i data-lucide="lightbulb" class="h-4 w-4"></i>
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-ink">پیشنهاد ۱۰ شکرگذاری این نوبت</h3>
+            <p class="text-[11px] text-muted">هر بار که وارد برنامه شوی، این لیست عوض می‌شود</p>
+          </div>
+        </div>
+        <button id="g40-guide-close-x" type="button" class="p-1.5 rounded-xl bg-sand hover:opacity-85 text-ink cursor-pointer" title="بستن">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-muted mb-3">
+        برای الهام گرفتن بخوان یا روی هر مورد بزن تا مستقیم در کادر شکرگذاری امروز قرار بگیرد:
+      </p>
+      <div id="g40-guide-list" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
+      <div class="flex gap-2 pt-4 mt-3 border-t border-gold-200/40">
+        <button id="g40-guide-close-btn" type="button" class="flex-1 gold-gradient text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm shadow-gold hover:opacity-95 transition cursor-pointer">
+          بستن راهنما
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message">ذخیره شد</span>
+  </div>
+
+  <!-- App Shell -->
+  <div class="mx-auto flex max-w-6xl min-h-screen flex-col lg:flex-row lg:gap-6 lg:p-6">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between glass-card rounded-3xl p-5 shadow-soft sticky top-6 h-[calc(100vh-3rem)] overflow-y-auto no-scrollbar">
+      <div>
+        <div class="flex items-center gap-3 pb-4 mb-4 border-b border-gold-200/40">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl hero-gradient text-gold-200 shadow-soft">
+            <i data-lucide="sparkles" class="h-6 w-6"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold text-ink leading-tight">نور و ارتعاش</h1>
+            <p class="text-xs text-muted">قانون جذب و برنامه‌ریزی</p>
+          </div>
+        </div>
+
+        <nav class="space-y-1" aria-label="منوی اصلی">
+          <button type="button" data-tab="home" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="home" class="h-5 w-5"></i>
+            <span>خانه و انرژی روز</span>
+          </button>
+          <button type="button" data-tab="planner" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="calendar-check-2" class="h-5 w-5"></i>
+            <span>برنامه‌ریزی و آلارم</span>
+          </button>
+          <button type="button" data-tab="journal" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="book-heart" class="h-5 w-5"></i>
+            <span>تمرین و یادداشت</span>
+          </button>
+          <button type="button" data-tab="abundance" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="gem" class="h-5 w-5"></i>
+            <span>بازی فراوانی ۲۱ روزه</span>
+          </button>
+          <button type="button" data-tab="gratitude40" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="flame" class="h-5 w-5"></i>
+            <span>چالش ۴۰ روزه شکرگذاری</span>
+          </button>
+          <button type="button" data-tab="principles" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="compass" class="h-5 w-5"></i>
+            <span>اصول ارتعاش</span>
+          </button>
+          <button type="button" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold transition cursor-pointer">
+            <i data-lucide="settings" class="h-5 w-5"></i>
+            <span>تنظیمات</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rounded-2xl bg-gold-50/90 p-3.5 border border-gold-200/70 mt-4">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-bold text-gold-700">قطب‌نمای امروز</span>
+          <i data-lucide="compass" class="h-4 w-4 text-gold-600"></i>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">
+          «احساس من قطب نمای من است» — هر لحظه با شکرگذاری و انتخاب یک فکر زیباتر، ارتعاشت را بالا ببر.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full min-w-0 px-4 pt-4 lg:px-0 lg:pt-0">
+
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-2 mb-5 lg:mb-6">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl hero-gradient text-gold-200 shadow-soft">
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 id="page-title" class="text-base sm:text-xl font-extrabold text-ink truncate">خانه و انرژی روز</h2>
+            <p id="today-date-label" class="text-xs text-muted truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="open-affirmation-btn" type="button" class="flex items-center gap-1.5 rounded-xl glass-card px-3 py-2 text-xs font-semibold text-gold-700 shadow-sm hover:opacity-90 transition cursor-pointer">
+            <i data-lucide="sparkles" class="h-4 w-4 text-gold-500"></i>
+            <span class="hidden sm:inline">جمله مثبت</span>
+          </button>
+          <button id="header-settings-btn" type="button" data-tab="settings" class="flex items-center justify-center rounded-xl glass-card p-2 text-ink shadow-sm hover:opacity-90 transition cursor-pointer" title="تنظیمات">
+            <i data-lucide="settings" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="tab-home" class="tab-panel space-y-5 animate-fade-up">
+
+        <!-- Positive Affirmation Hero Banner -->
+        <div class="hero-gradient relative overflow-hidden rounded-3xl p-5 sm:p-7 text-white shadow-soft">
+          <div class="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gold-400/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -right-8 -bottom-10 h-36 w-36 rounded-full bg-emerald-300/15 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-gold-100">
+                <i data-lucide="sun" class="h-3.5 w-3.5"></i>
+                تاکید مثبت روزانه
+              </span>
+              <button id="refresh-hero-quote" type="button" class="rounded-xl bg-white/15 hover:bg-white/25 p-2 text-white transition cursor-pointer" title="جمله مثبت بعدی">
+                <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+              </button>
+            </div>
+            <p id="hero-quote-text" class="text-base sm:text-xl font-bold leading-relaxed mb-4">
+              من در هماهنگی کامل با فراوانی، آرامش و زیبایی‌های جهان هستم و هر روز اتفاقات شگفت‌انگیز را جذب می‌کنم.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-jump-tab="journal" data-jump-sub="notes" class="rounded-xl bg-gold-400 hover:bg-gold-500 text-slate-900 font-semibold px-3.5 py-2 text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="mic" class="h-3.5 w-3.5"></i>
+                یادداشت متنی / صوتی
+              </button>
+              <button type="button" data-jump-tab="gratitude40" class="rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium px-3.5 py-2 text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="flame" class="h-3.5 w-3.5"></i>
+                چالش ۴۰ روزه شکرگذاری
+              </button>
+              <button type="button" data-jump-tab="abundance" class="rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium px-3.5 py-2 text-xs flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="gem" class="h-3.5 w-3.5"></i>
+                بازی فراوانی
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" data-jump-tab="planner" class="glass-card rounded-2xl p-4 text-right hover:border-gold-400 transition shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sage-50 text-sage-600">
+                <i data-lucide="check-square" class="h-4 w-4"></i>
+              </span>
+              <span id="stat-daily-tasks" class="text-lg font-extrabold text-ink">۰/۰</span>
+            </div>
+            <p class="text-xs font-semibold text-muted">برنامه‌های امروز</p>
+          </button>
+
+          <button type="button" data-jump-tab="abundance" class="glass-card rounded-2xl p-4 text-right hover:border-gold-400 transition shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-50 text-gold-600">
+                <i data-lucide="gem" class="h-4 w-4"></i>
+              </span>
+              <span id="stat-abundance-day" class="text-lg font-extrabold text-ink">۰/۲۱</span>
+            </div>
+            <p class="text-xs font-semibold text-muted">بازی فراوانی</p>
+          </button>
+
+          <button type="button" data-jump-tab="gratitude40" class="glass-card rounded-2xl p-4 text-right hover:border-gold-400 transition shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                <i data-lucide="flame" class="h-4 w-4"></i>
+              </span>
+              <span id="stat-gratitude40-day" class="text-lg font-extrabold text-ink">۰/۴۰</span>
+            </div>
+            <p class="text-xs font-semibold text-muted">چالش ۴۰ روزه</p>
+          </button>
+
+          <button type="button" data-jump-tab="journal" data-jump-sub="events" class="glass-card rounded-2xl p-4 text-right hover:border-gold-400 transition shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <i data-lucide="star" class="h-4 w-4"></i>
+              </span>
+              <span id="stat-good-events" class="text-lg font-extrabold text-ink">۰</span>
+            </div>
+            <p class="text-xs font-semibold text-muted">اتفاقات خوب</p>
+          </button>
+        </div>
+
+        <!-- Two-Column Quick Access Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Today's Tasks Preview -->
+          <div class="glass-card rounded-3xl p-5 shadow-soft">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="text-sm font-bold text-ink flex items-center gap-2">
+                <i data-lucide="list-todo" class="h-4 w-4 text-sage-600"></i>
+                کارهای امروز
+              </h3>
+              <button type="button" data-jump-tab="planner" class="text-xs font-semibold text-sage-600 hover:underline cursor-pointer">مشاهده همه</button>
+            </div>
+            <div id="home-tasks-preview" class="space-y-2"></div>
+          </div>
+
+          <!-- Quick Daily Good Event Entry -->
+          <div class="glass-card rounded-3xl p-5 shadow-soft">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="text-sm font-bold text-ink flex items-center gap-2">
+                <i data-lucide="sparkles" class="h-4 w-4 text-gold-500"></i>
+                ثبت سریع اتفاق خوب امروز
+              </h3>
+              <button type="button" data-jump-tab="journal" data-jump-sub="events" class="text-xs font-semibold text-gold-600 hover:underline cursor-pointer">آرشیو</button>
+            </div>
+            <form id="home-quick-event-form" class="flex gap-2 mb-3">
+              <input id="home-quick-event-input" type="text" placeholder="امروز چه اتفاق قشنگی افتاد؟" class="flex-1 rounded-xl border border-gold-200 bg-cream px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none" />
+              <button type="submit" class="gold-gradient text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:opacity-95 transition cursor-pointer">ثبت</button>
+            </form>
+            <div id="home-events-preview" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Quick Category Launchers -->
+        <div class="glass-card rounded-3xl p-5 shadow-soft">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-sm font-bold text-ink">بخش‌های تمرین قانون جذب</h3>
+            <span id="stat-gratitude-count" class="text-xs font-semibold text-muted">۰ شکرگذاری ثبت‌شده</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-jump-tab="journal" data-jump-sub="health" class="flex items-center gap-3 rounded-2xl bg-sage-50/70 hover:opacity-90 p-3.5 text-right transition cursor-pointer border border-sage-100/60">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-sage-600 shadow-sm">
+                <i data-lucide="heart-pulse" class="h-5 w-5"></i>
+              </span>
+              <div>
+                <p class="text-sm font-bold text-ink">شکرگذاری سلامتی</p>
+                <p class="text-xs text-muted">چه چیزی را در بدنت دوست داری؟</p>
+              </div>
+            </button>
+
+            <button type="button" data-jump-tab="journal" data-jump-sub="vision" class="flex items-center gap-3 rounded-2xl bg-gold-50/80 hover:opacity-90 p-3.5 text-right transition cursor-pointer border border-gold-100/60">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-gold-600 shadow-sm">
+                <i data-lucide="image" class="h-5 w-5"></i>
+              </span>
+              <div>
+                <p class="text-sm font-bold text-ink">تصویرسازی و الهام</p>
+                <p class="text-xs text-muted">تصویر زیبا و خودِ الهام‌بخش</p>
+              </div>
+            </button>
+
+            <button type="button" data-jump-tab="principles" class="flex items-center gap-3 rounded-2xl bg-slate-100/80 hover:opacity-90 p-3.5 text-right transition cursor-pointer border border-slate-200/60">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-700 shadow-sm">
+                <i data-lucide="compass" class="h-5 w-5"></i>
+              </span>
+              <div>
+                <p class="text-sm font-bold text-ink">اصول ارتعاش</p>
+                <p class="text-xs text-muted">ارتعاش، توجه، احساس و شکرگذاری</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PLANNER & ALARMS ==================== -->
+      <section id="tab-planner" class="tab-panel hidden space-y-5 animate-fade-up">
+        <!-- Horizon Tabs: Daily, Weekly, Monthly, Yearly -->
+        <div class="glass-card rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto no-scrollbar shadow-sm">
+          <button type="button" data-horizon="daily" class="horizon-btn flex-1 min-w-[78px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">روزانه</button>
+          <button type="button" data-horizon="weekly" class="horizon-btn flex-1 min-w-[78px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">هفتگی</button>
+          <button type="button" data-horizon="monthly" class="horizon-btn flex-1 min-w-[78px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">ماهانه</button>
+          <button type="button" data-horizon="yearly" class="horizon-btn flex-1 min-w-[78px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">سالانه</button>
+        </div>
+
+        <!-- Progress & Add Task + Alarm Card -->
+        <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 id="planner-horizon-title" class="text-base font-extrabold text-ink">برنامه روزانه</h3>
+              <p id="planner-horizon-subtitle" class="text-xs text-muted mt-0.5">قدم‌های کوچک امروز، آینده درخشان تو را می‌سازند</p>
+            </div>
+            <span id="planner-progress-badge" class="rounded-full bg-sage-50 px-3 py-1 text-xs font-bold text-sage-600">۰٪ تکمیل</span>
+          </div>
+
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-sand">
+            <div id="planner-progress-bar" class="h-full rounded-full bg-sage-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <form id="planner-add-form" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="planner-task-input" type="text" placeholder="هدف یا برنامه جدید را بنویس..." class="flex-1 rounded-xl border border-gold-200 bg-cream px-4 py-3 text-sm focus:border-sage-500 focus:outline-none" />
+              <select id="planner-priority-select" class="rounded-xl border border-gold-200 bg-cream px-3 py-3 text-xs sm:text-sm font-medium text-ink focus:border-sage-500 focus:outline-none">
+                <option value="high">اولویت بالا</option>
+                <option value="normal" selected>اولویت عادی</option>
+                <option value="inspired">اقدام الهام‌بخش</option>
+              </select>
+            </div>
+
+            <!-- Alarm Controls for Task -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sand/70 px-3.5 py-2.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-ink cursor-pointer">
+                  <input id="planner-alarm-toggle" type="checkbox" class="h-4 w-4 rounded accent-gold-500 cursor-pointer" />
+                  <i data-lucide="alarm-clock" class="h-4 w-4 text-gold-600"></i>
+                  <span>تنظیم زنگ آلارم و نوتیفیکیشن</span>
+                </label>
+                <input id="planner-alarm-time" type="time" value="09:00" class="rounded-lg border border-gold-200 bg-cream px-2.5 py-1.5 text-xs font-bold text-ink focus:border-gold-500 focus:outline-none" />
+              </div>
+              <button type="submit" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                افزودن به برنامه
+              </button>
+            </div>
+          </form>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
+            <div class="flex gap-1.5">
+              <button type="button" data-plan-filter="all" class="plan-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">همه</button>
+              <button type="button" data-plan-filter="active" class="plan-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">در حال انجام</button>
+              <button type="button" data-plan-filter="done" class="plan-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">انجام‌شده</button>
+            </div>
+            <span id="planner-count-label" class="text-xs text-muted">۰ مورد</span>
+          </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div id="planner-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ==================== TAB 3: JOURNAL & GRATITUDE ==================== -->
+      <section id="tab-journal" class="tab-panel hidden space-y-5 animate-fade-up">
+
+        <!-- Journal Sub-Tabs -->
+        <div class="glass-card rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto no-scrollbar shadow-sm">
+          <button type="button" data-jsub="notes" class="jsub-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="mic" class="h-4 w-4"></i>
+            یادداشت روزانه
+          </button>
+          <button type="button" data-jsub="gratitude" class="jsub-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="heart" class="h-4 w-4"></i>
+            شکرگذاری روزانه
+          </button>
+          <button type="button" data-jsub="health" class="jsub-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="heart-pulse" class="h-4 w-4"></i>
+            شکرگذاری سلامتی
+          </button>
+          <button type="button" data-jsub="events" class="jsub-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="star" class="h-4 w-4"></i>
+            اتفاقات خوب
+          </button>
+          <button type="button" data-jsub="vision" class="jsub-btn shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="image" class="h-4 w-4"></i>
+            تصویرسازی
+          </button>
+        </div>
+
+        <!-- Sub-panel 1: Daily Notes (Live Speech-to-Text + Audio Recording) -->
+        <div id="jsub-notes" class="jsub-panel space-y-4">
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h3 class="text-base font-extrabold text-ink">یادداشت روزانه (متنی و گفتاری زنده)</h3>
+                <p class="text-xs text-muted mt-0.5">هم‌زمان که صحبت می‌کنی، متن به صورت زنده نوشته می‌شود؛ همچنین می‌توانی ویس ضبط کنی</p>
+              </div>
+              <span id="mic-status-pill" class="inline-flex items-center gap-1.5 rounded-full bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-700">
+                <span class="h-2 w-2 rounded-full bg-sage-500"></span>
+                میکروفن آماده
+              </span>
+            </div>
+
+            <input id="note-title-input" type="text" placeholder="عنوان یادداشت (اختیاری)..." class="w-full rounded-xl border border-gold-200 bg-cream px-4 py-2.5 text-sm focus:border-gold-500 focus:outline-none" />
+
+            <div class="relative">
+              <textarea id="note-body-input" rows="4" placeholder="اینجا بنویس یا روی دکمه «تایپ صوتی زنده» بزن تا هم‌زمان با صحبت تو، متن نوشته شود..." class="w-full rounded-2xl border border-gold-200 bg-cream p-4 text-sm leading-relaxed focus:border-gold-500 focus:outline-none resize-y"></textarea>
+              <div id="speech-live-badge" class="hidden absolute bottom-3 left-3 items-center gap-1.5 rounded-full bg-red-500 px-3 py-1 text-xs font-semibold text-white">
+                <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+                در حال نوشتن زنده...
+              </div>
+            </div>
+
+            <!-- Voice Recording Preview -->
+            <div id="pending-audio-box" class="hidden items-center justify-between gap-3 rounded-2xl bg-gold-50 border border-gold-200 px-4 py-3">
+              <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                <i data-lucide="volume-2" class="h-4 w-4 text-gold-600 shrink-0"></i>
+                <audio id="pending-audio-player" controls class="h-8 w-full max-w-xs"></audio>
+              </div>
+              <button id="clear-pending-audio" type="button" class="text-xs font-semibold text-red-600 hover:underline shrink-0 cursor-pointer">حذف صدا</button>
+            </div>
+
+            <!-- Microphone Notice -->
+            <div id="mic-notice-box" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-800 leading-relaxed"></div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-speech-to-text" type="button" class="flex items-center gap-2 rounded-xl bg-sage-50 hover:opacity-90 text-sage-700 border border-sage-200 px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                  <i data-lucide="mic" class="h-4 w-4"></i>
+                  <span id="speech-btn-label">تایپ صوتی زنده</span>
+                </button>
+                <button id="btn-record-audio" type="button" class="flex items-center gap-2 rounded-xl bg-rose-50 hover:opacity-90 text-rose-700 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                  <i data-lucide="audio-lines" class="h-4 w-4"></i>
+                  <span id="audio-btn-label">ضبط ویس صوتی</span>
+                </button>
+              </div>
+              <button id="save-note-btn" type="button" class="gold-gradient text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-gold hover:opacity-95 transition flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="save" class="h-4 w-4"></i>
+                ذخیره یادداشت
+              </button>
+            </div>
+          </div>
+
+          <div id="notes-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Sub-panel 2: Daily Gratitude -->
+        <div id="jsub-gratitude" class="jsub-panel hidden space-y-4">
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+                <i data-lucide="heart" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-ink">شکرگذاری روزانه</h3>
+                <p class="text-xs text-muted">سپاسگزاری سریع‌ترین مسیر برای بالا بردن ارتعاش و جذب نعمت‌های بیشتر است</p>
+              </div>
+            </div>
+
+            <form id="gratitude-form" class="space-y-3">
+              <textarea id="gratitude-input" rows="3" placeholder="خدایا شکرت بابت..." class="w-full rounded-2xl border border-gold-200 bg-cream p-4 text-sm focus:border-rose-400 focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="heart-handshake" class="h-4 w-4"></i>
+                  ثبت شکرگذاری
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="gratitude-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Sub-panel 3: Health Gratitude -->
+        <div id="jsub-health" class="jsub-panel hidden space-y-4">
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4 border-sage-200">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
+                <i data-lucide="heart-pulse" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-ink">شکرگذاری برای سلامتی</h3>
+                <p class="text-sm font-semibold text-sage-700 mt-0.5">«چه چیزی را در بدنت دوست داری؟»</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-health-chip="چشم‌هایم که زیبایی‌های دنیا را می‌بینند" class="health-chip rounded-full bg-sage-50 hover:opacity-90 text-sage-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">+ چشم‌های بینا</button>
+              <button type="button" data-health-chip="قلبم که با عشق و نظم برای زندگی من می‌تپد" class="health-chip rounded-full bg-sage-50 hover:opacity-90 text-sage-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">+ تپش قلب سالم</button>
+              <button type="button" data-health-chip="دست‌هایم که قدرت خلق کردن و مهربانی دارند" class="health-chip rounded-full bg-sage-50 hover:opacity-90 text-sage-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">+ دست‌های توانمند</button>
+              <button type="button" data-health-chip="نفس عمیق و آرامش ریه‌هایم" class="health-chip rounded-full bg-sage-50 hover:opacity-90 text-sage-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">+ تنفس آرام</button>
+            </div>
+
+            <form id="health-form" class="space-y-3">
+              <textarea id="health-input" rows="3" placeholder="بنویس چه ویژگی یا عضوی از بدنت را دوست داری و بابت سلامتی‌اش شکرگزاری..." class="w-full rounded-2xl border border-sage-200 bg-cream p-4 text-sm focus:border-sage-500 focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="sparkles" class="h-4 w-4"></i>
+                  ثبت شکرگذاری سلامتی
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="health-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Sub-panel 4: Daily Good Events -->
+        <div id="jsub-events" class="jsub-panel hidden space-y-4">
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+                <i data-lucide="star" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-ink">اتفاقات خوب روزانه</h3>
+                <p class="text-xs text-muted">ثبت اتفاقات خوشایند ذهن را برای دیدن و جذب زیبایی‌های بیشتر برنامه‌ریزی می‌کند</p>
+              </div>
+            </div>
+
+            <form id="events-form" class="space-y-3">
+              <input id="event-input" type="text" placeholder="اتفاق خوب امروزت را بنویس (حتی یک لبخند یا خبر کوچک)..." class="w-full rounded-xl border border-gold-200 bg-cream px-4 py-3 text-sm focus:border-gold-500 focus:outline-none" />
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs text-muted">حس این اتفاق:</span>
+                  <select id="event-mood-select" class="rounded-lg border border-gold-200 bg-cream px-2.5 py-1.5 text-xs font-medium text-ink focus:outline-none">
+                    <option value="شادی و ذوق">شادی و ذوق</option>
+                    <option value="آرامش عمیق">آرامش عمیق</option>
+                    <option value="نشانه از کائنات">نشانه از کائنات</option>
+                    <option value="عشق و قدردانی">عشق و قدردانی</option>
+                  </select>
+                </div>
+                <button type="submit" class="gold-gradient text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-gold hover:opacity-95 transition cursor-pointer">
+                  ثبت اتفاق خوب
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="events-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Sub-panel 5: Visualization & Inspiring Self-Image -->
+        <div id="jsub-vision" class="jsub-panel hidden space-y-5">
+          <!-- Card A: Writing a Beautiful Image -->
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                <i data-lucide="image" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-ink">نوشتن یک تصویر زیبا</h3>
+                <p class="text-xs text-muted">یک صحنه دلنشین از زندگی رویایی‌ات را با جزئیات، رنگ‌ها و احساساتش توصیف کن</p>
+              </div>
+            </div>
+
+            <form id="beautiful-image-form" class="space-y-3">
+              <textarea id="beautiful-image-input" rows="3" placeholder="تصور می‌کنم در مکانی پرنور و آرام هستم و..." class="w-full rounded-2xl border border-indigo-200 bg-cream p-4 text-sm leading-relaxed focus:border-indigo-400 focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="sparkles" class="h-4 w-4"></i>
+                  ذخیره تصویر زیبا
+                </button>
+              </div>
+            </form>
+            <div id="beautiful-images-list" class="space-y-2.5 pt-1"></div>
+          </div>
+
+          <!-- Card B: Inspiring Self-Image -->
+          <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-50 text-gold-600">
+                <i data-lucide="sun-medium" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-ink">تصوری از خودمون که باعث تشویق دیگران میشه</h3>
+                <p class="text-xs text-muted">نسخه درخشان، بااعتمادبه‌نفس و الهام‌بخش خودت را بنویس که حضورش به دیگران انگیزه می‌دهد</p>
+              </div>
+            </div>
+
+            <form id="inspiring-self-form" class="space-y-3">
+              <textarea id="inspiring-self-input" rows="3" placeholder="من کسی هستم که با آرامش، موفقیت و مهربانی‌ام به دیگران امید و انگیزه می‌دهم..." class="w-full rounded-2xl border border-gold-200 bg-cream p-4 text-sm leading-relaxed focus:border-gold-500 focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="submit" class="gold-gradient text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-gold hover:opacity-95 transition flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="award" class="h-4 w-4"></i>
+                  ثبت تصویر الهام‌بخش
+                </button>
+              </div>
+            </form>
+            <div id="inspiring-self-list" class="space-y-2.5 pt-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 21-DAY ABUNDANCE GAME (Starts at 5M, +2M/day) ==================== -->
+      <section id="tab-abundance" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div class="hero-gradient rounded-3xl p-5 sm:p-6 text-white shadow-soft">
+          <div class="flex items-start justify-between gap-3 flex-wrap mb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-gold-100 mb-2">
+                <i data-lucide="gem" class="h-3.5 w-3.5"></i>
+                شروع از ۵ میلیون + افزایش ۲ میلیون در هر روز
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold">بازی فراوانی ۲۱ روزه</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">
+                روز اول ۵ میلیون تومان به حساب تو می‌آید و هر روز ۲ میلیون بیشتر می‌شود تا در روز ۲۱ به ۴۵ میلیون (مجموع ۵۲۵ میلیون) برسی!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="show-celebration-again-btn" type="button" class="hidden rounded-xl bg-gold-400 hover:bg-gold-500 text-slate-900 px-3.5 py-2 text-xs font-bold items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="trophy" class="h-3.5 w-3.5"></i>
+                پیام تبریک پایان دوره
+              </button>
+              <button id="reset-abundance-btn" type="button" class="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+                شروع مجدد از روز اول
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] text-white/70">پیشرفت دوره</p>
+              <p id="abundance-progress-text" class="text-base sm:text-lg font-extrabold text-gold-200 mt-0.5">۰ از ۲۱ روز</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] text-white/70">مجموع فراوانی جذب‌شده</p>
+              <p id="abundance-total-money" class="text-base sm:text-lg font-extrabold text-emerald-200 mt-0.5">۰ میلیون تومان</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3 col-span-2 sm:col-span-1">
+              <p class="text-[11px] text-white/70">روز فعال فعلی</p>
+              <p id="abundance-current-day-label" class="text-base sm:text-lg font-extrabold text-white mt-0.5">روز ۱</p>
+            </div>
+          </div>
+
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
+            <div id="abundance-progress-bar" class="h-full rounded-full bg-gold-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Active Day Exercise Card -->
+        <div id="abundance-active-card" class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span id="abundance-day-badge" class="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-bold text-gold-700 mb-1">روز ۱ از ۲۱</span>
+              <h4 id="abundance-day-amount" class="text-lg font-extrabold text-ink">واریزی امروز: ۵ میلیون تومان</h4>
+            </div>
+            <span id="abundance-day-status" class="text-xs font-semibold text-sage-600">آماده انجام</span>
+          </div>
+
+          <div class="rounded-2xl bg-gold-50/80 border border-gold-200/70 p-3.5 text-xs sm:text-sm text-gold-700 font-medium leading-relaxed" id="abundance-day-affirmation">
+            من به روی جریان بی‌پایان ثروت و فراوانی الهی باز هستم.
+          </div>
+
+          <form id="abundance-day-form" class="space-y-3">
+            <label for="abundance-spend-input" class="block text-xs font-bold text-ink">
+              این مبلغ را امروز با لذت صرف چه چیزهایی می‌کنی؟ (با جزئیات بنویس)
+            </label>
+            <textarea id="abundance-spend-input" rows="3" placeholder="مثلاً: یک هدیه زیبا برای خودم می‌خرم، بخشی را سرمایه‌گذاری می‌کنم و یک شام دلچسب با عزیزانم می‌خورم..." class="w-full rounded-2xl border border-gold-200 bg-cream p-4 text-sm leading-relaxed focus:border-gold-500 focus:outline-none"></textarea>
+            <div class="flex justify-end">
+              <button id="abundance-complete-btn" type="submit" class="gold-gradient text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-gold hover:opacity-95 transition flex items-center gap-2 cursor-pointer">
+                <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+                ثبت و تکمیل این روز
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 21-Day Interactive Map -->
+        <div class="glass-card rounded-3xl p-5 shadow-soft">
+          <h4 class="text-sm font-bold text-ink mb-3.5">نقشه ۲۱ روزه بازی فراوانی (۵ تا ۴۵ میلیون تومان)</h4>
+          <div id="abundance-grid" class="grid grid-cols-3 sm:grid-cols-7 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: 40-DAY GRATITUDE CHALLENGE (10x/day unique) ==================== -->
+      <section id="tab-gratitude40" class="tab-panel hidden space-y-5 animate-fade-up">
+        <!-- Hero Banner -->
+        <div class="hero-gradient rounded-3xl p-5 sm:p-6 text-white shadow-soft">
+          <div class="flex items-start justify-between gap-3 flex-wrap mb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-gold-100 mb-2">
+                <i data-lucide="flame" class="h-3.5 w-3.5"></i>
+                بازی قدرتمند قانون جذب — ۱۰ شکرگذاری غیرتکراری در روز
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold">چالش ۴۰ روزه شکرگذاری</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">
+                هر روز در ۱۰ زمان مختلف، ۱۰ شکرگذاری تازه و غیرتکراری بنویس. ساعات و آلارم تنظیم‌شده به صورت خودکار برای هر ۴۰ روز اجرا می‌شوند.
+              </p>
+            </div>
+            <button id="reset-g40-btn" type="button" class="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+              شروع مجدد ۴۰ روز
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] text-white/70">روزهای کامل‌شده (۱۰/۱۰)</p>
+              <p id="g40-days-done" class="text-base sm:text-lg font-extrabold text-gold-200 mt-0.5">۰ از ۴۰ روز</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <p class="text-[11px] text-white/70">شکرگذاری‌های روز انتخابی</p>
+              <p id="g40-today-progress" class="text-base sm:text-lg font-extrabold text-emerald-200 mt-0.5">۰ از ۱۰ مرتبه</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3 col-span-2 sm:col-span-1">
+              <p class="text-[11px] text-white/70">وضعیت آلارم ۴۰ روزه</p>
+              <p id="g40-alarm-status-label" class="text-base sm:text-lg font-extrabold text-white mt-0.5">فعال</p>
+            </div>
+          </div>
+
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
+            <div id="g40-progress-bar" class="h-full rounded-full bg-gold-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Daily 10x Schedule & Alarm Config Card (Applies to all 40 days) -->
+        <div class="glass-card rounded-3xl p-5 shadow-soft space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h4 class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+                <i data-lucide="bell-ring" class="h-4 w-4 text-gold-500"></i>
+                زمان‌بندی ۱۰ مرتبه شکرگذاری روزانه (اجرا برای هر ۴۰ روز)
+              </h4>
+              <p class="text-xs text-muted mt-0.5">ساعت‌های دلخواهت را تعیین کن تا در زمان مقرر زنگ آلارم و نوتیفیکیشن دریافت کنی</p>
+            </div>
+            <label class="inline-flex items-center gap-2 rounded-xl bg-sage-50 border border-sage-200/70 px-3.5 py-2 text-xs font-bold text-sage-700 cursor-pointer">
+              <input id="g40-alarm-master-toggle" type="checkbox" class="h-4 w-4 rounded accent-sage-600 cursor-pointer" />
+              <span>پخش آلارم + نوتیفیکیشن</span>
+            </label>
+          </div>
+
+          <div id="g40-times-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs text-muted">تغییرات ساعت‌ها به صورت خودکار ذخیره و برای تمام ۴۰ روز اعمال می‌شوند.</span>
+            <button id="g40-test-alarm-btn" type="button" class="rounded-xl bg-gold-50 hover:opacity-90 border border-gold-200 px-3.5 py-2 text-xs font-bold text-gold-700 flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+              تست زنگ و نوتیفیکیشن شکرگذاری
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Day 10-Gratitude Entry Card -->
+        <div class="glass-card relative rounded-3xl p-5 shadow-soft space-y-4">
+          <button id="g40-guide-btn" type="button" title="راهنمای پیشنهاد شکرگذاری" class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-gold-50 hover:bg-gold-100 border border-gold-200 px-2 py-0.5 text-[10px] font-bold text-gold-700 transition cursor-pointer shadow-sm">
+            <i data-lucide="lightbulb" class="h-3 w-3"></i>
+            <span>راهنما</span>
+          </button>
+          <div class="flex items-center justify-between flex-wrap gap-2 pt-3">
+            <div>
+              <span id="g40-selected-day-badge" class="inline-block rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 mb-1">روز ۱ از ۴۰</span>
+              <h4 class="text-base font-extrabold text-ink">ثبت ۱۰ شکرگذاری غیرتکراری امروز</h4>
+            </div>
+            <span id="g40-day-counter-badge" class="rounded-full bg-gold-50 px-3 py-1 text-xs font-bold text-gold-700">۰ / ۱۰</span>
+          </div>
+
+          <div id="g40-duplicate-warning" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-700">
+            این شکرگذاری امروز قبلاً ثبت شده! در چالش ۴۰ روزه هر ۱۰ شکرگذاری روزانه باید غیرتکراری و تازه باشند.
+          </div>
+
+          <form id="g40-entry-form" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="g40-entry-input" type="text" placeholder="شکرگذاری تازه و غیرتکراری شماره ۱ امروز را بنویس..." class="flex-1 rounded-xl border border-gold-200 bg-cream px-4 py-3 text-sm focus:border-rose-400 focus:outline-none" />
+            <button id="g40-submit-btn" type="submit" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-5 py-3 rounded-xl text-sm flex items-center justify-center gap-1.5 transition cursor-pointer shrink-0">
+              <i data-lucide="heart" class="h-4 w-4"></i>
+              ثبت شکرگذاری
+            </button>
+          </form>
+
+          <div id="g40-entries-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 40-Day Progress Grid -->
+        <div class="glass-card rounded-3xl p-5 shadow-soft">
+          <h4 class="text-sm font-bold text-ink mb-3.5">نقشه ۴۰ روزه چالش شکرگذاری</h4>
+          <div id="g40-days-grid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: VIBRATION PRINCIPLES (Now includes Gratitude) ==================== -->
+      <section id="tab-principles" class="tab-panel hidden space-y-5 animate-fade-up">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl hero-gradient text-gold-200">
+              <i data-lucide="compass" class="h-6 w-6"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-ink">اصول بنیادین ارتعاش و قانون جذب</h3>
+              <p class="text-xs text-muted">چهار اصل طلایی برای یادآوری روزانه و هماهنگی کامل با جهان هستی</p>
+            </div>
+          </div>
+
+          <!-- 4 Principle Cards including Gratitude -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <article class="principle-gradient-1 rounded-3xl p-6 text-white shadow-soft flex flex-col justify-between min-h-[170px]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-gold-200">اصل اول</span>
+                <i data-lucide="radio" class="h-5 w-5 text-gold-300"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-extrabold leading-snug mb-2">همه چیز ارتعاش است</h4>
+                <p class="text-xs text-white/85 leading-relaxed">
+                  افکار، کلمات و احساسات تو هر لحظه فرکانسی به جهان ارسال می‌کنند و هم‌جنس خود را جذب می‌نمایند.
+                </p>
+              </div>
+            </article>
+
+            <article class="principle-gradient-2 rounded-3xl p-6 text-white shadow-soft flex flex-col justify-between min-h-[170px]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-emerald-100">اصل دوم</span>
+                <i data-lucide="eye" class="h-5 w-5 text-emerald-200"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-extrabold leading-snug mb-2">توجه ما باورمون را میسازد</h4>
+                <p class="text-xs text-white/85 leading-relaxed">
+                  به هرچه بیشتر توجه کنی و درباره‌اش بیندیشی، در ذهن تو تبدیل به باور و در زندگی تبدیل به واقعیت می‌شود.
+                </p>
+              </div>
+            </article>
+
+            <article class="principle-gradient-3 rounded-3xl p-6 text-white shadow-soft flex flex-col justify-between min-h-[170px]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold text-white">اصل سوم</span>
+                <i data-lucide="compass" class="h-5 w-5 text-white"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-extrabold leading-snug mb-2">احساس من قطب نمای من است</h4>
+                <p class="text-xs text-white/90 leading-relaxed">
+                  احساس خوب نشانه هم‌جهتی با خواسته‌هاست و احساس ناخوشایند یادآوری ملایمی برای تغییر کانون توجه است.
+                </p>
+              </div>
+            </article>
+
+            <article class="principle-gradient-4 rounded-3xl p-6 text-white shadow-soft flex flex-col justify-between min-h-[170px]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold text-rose-100">اصل چهارم</span>
+                <i data-lucide="heart-handshake" class="h-5 w-5 text-rose-100"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-extrabold leading-snug mb-2">شکرگذاری دروازه فراوانی است</h4>
+                <p class="text-xs text-white/90 leading-relaxed">
+                  شکرگذاری بالاترین و سریع‌ترین ارتعاش جذب است؛ هر زمان بابت داشته‌هایت سپاسگزاری، درِ نعمت‌های بیشتر به رویت باز می‌شود.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Emotional Compass -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-ink flex items-center gap-2">
+              <i data-lucide="sparkles" class="h-4 w-4 text-gold-500"></i>
+              قطب‌نمای احساسی لحظه‌ای
+            </h4>
+            <p class="text-xs text-muted mt-0.5">الان چه احساسی داری؟ انتخاب کن تا پیام هم‌ارتعاشی مخصوص همین لحظه را ببینی:</p>
+          </div>
+
+          <div id="compass-moods" class="flex flex-wrap gap-2">
+            <button type="button" data-compass="joy" class="compass-btn rounded-xl border border-gold-200 bg-cream px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">شادی و سپاسگزاری</button>
+            <button type="button" data-compass="calm" class="compass-btn rounded-xl border border-gold-200 bg-cream px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">آرامش و رضایت</button>
+            <button type="button" data-compass="hope" class="compass-btn rounded-xl border border-gold-200 bg-cream px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">امیدواری و انگیزه</button>
+            <button type="button" data-compass="tired" class="compass-btn rounded-xl border border-gold-200 bg-cream px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">خستگی یا تردید</button>
+            <button type="button" data-compass="worry" class="compass-btn rounded-xl border border-gold-200 bg-cream px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">نگرانی یا استرس</button>
+          </div>
+
+          <div id="compass-response" class="rounded-2xl bg-sage-50/80 border border-sage-200/70 p-4 text-sm text-ink leading-relaxed">
+            یک احساس را انتخاب کن تا قطب‌نمای درونی تو را به سمت ارتعاش بالاتر راهنمایی کند.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: SETTINGS ==================== -->
+      <section id="tab-settings" class="tab-panel hidden space-y-5 animate-fade-up">
+
+        <!-- 1. Theme Selector -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-50 text-gold-600">
+              <i data-lucide="palette" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-ink">تم و ظاهر برنامه</h3>
+              <p class="text-xs text-muted">رنگ‌بندی دلخواهت را برای آرامش بیشتر انتخاب کن</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" data-theme-pick="default" class="theme-pick-btn rounded-2xl border-2 p-3 text-right transition cursor-pointer bg-white text-slate-900">
+              <div class="flex gap-1.5 mb-2">
+                <span class="h-5 w-5 rounded-full bg-[#FAF8F5] border border-slate-300"></span>
+                <span class="h-5 w-5 rounded-full bg-[#1F6A60]"></span>
+                <span class="h-5 w-5 rounded-full bg-[#C89B3C]"></span>
+              </div>
+              <p class="text-xs font-extrabold">نور طلایی (پیش‌فرض)</p>
+            </button>
+
+            <button type="button" data-theme-pick="dark" class="theme-pick-btn rounded-2xl border-2 p-3 text-right transition cursor-pointer bg-slate-900 text-white">
+              <div class="flex gap-1.5 mb-2">
+                <span class="h-5 w-5 rounded-full bg-[#0F172A] border border-slate-600"></span>
+                <span class="h-5 w-5 rounded-full bg-[#134E4A]"></span>
+                <span class="h-5 w-5 rounded-full bg-[#E5B84B]"></span>
+              </div>
+              <p class="text-xs font-extrabold">شب آرام (تیره)</p>
+            </button>
+
+            <button type="button" data-theme-pick="amethyst" class="theme-pick-btn rounded-2xl border-2 p-3 text-right transition cursor-pointer bg-[#F8F5FC] text-[#241935]">
+              <div class="flex gap-1.5 mb-2">
+                <span class="h-5 w-5 rounded-full bg-[#F8F5FC] border border-purple-200"></span>
+                <span class="h-5 w-5 rounded-full bg-[#6D28D9]"></span>
+                <span class="h-5 w-5 rounded-full bg-[#C89B3C]"></span>
+              </div>
+              <p class="text-xs font-extrabold">بنفش نیلوفری</p>
+            </button>
+
+            <button type="button" data-theme-pick="rose" class="theme-pick-btn rounded-2xl border-2 p-3 text-right transition cursor-pointer bg-[#FDF7F7] text-[#2E1A22]">
+              <div class="flex gap-1.5 mb-2">
+                <span class="h-5 w-5 rounded-full bg-[#FDF7F7] border border-rose-200"></span>
+                <span class="h-5 w-5 rounded-full bg-[#BE185D]"></span>
+                <span class="h-5 w-5 rounded-full bg-[#D4A43C]"></span>
+              </div>
+              <p class="text-xs font-extrabold">رز طلایی</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Alarm Sound & Notification Settings -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
+              <i data-lucide="bell-ring" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-ink">تنظیمات زنگ هشدار و نوتیفیکیشن</h3>
+              <p class="text-xs text-muted">زنگ آلارم را از آهنگ‌های داخلی یا از حافظه گوشی خودت انتخاب کن</p>
+            </div>
+          </div>
+
+          <!-- Built-in Alarm Sounds -->
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-ink">زنگ‌های آماده داخل برنامه:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="builtin-sounds-list">
+              <div class="flex items-center justify-between rounded-2xl bg-sand/70 px-3.5 py-2.5 border border-transparent sound-option" data-sound-id="calm_chime">
+                <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer flex-1">
+                  <input type="radio" name="alarm-sound" value="calm_chime" class="accent-sage-600 cursor-pointer" />
+                  <span>زنگوله آرامش (پیش‌فرض)</span>
+                </label>
+                <button type="button" data-preview-sound="calm_chime" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-sage-700 shadow-sm cursor-pointer">پخش</button>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-sand/70 px-3.5 py-2.5 border border-transparent sound-option" data-sound-id="sunrise_melody">
+                <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer flex-1">
+                  <input type="radio" name="alarm-sound" value="sunrise_melody" class="accent-sage-600 cursor-pointer" />
+                  <span>ملودی طلوع خورشید</span>
+                </label>
+                <button type="button" data-preview-sound="sunrise_melody" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-sage-700 shadow-sm cursor-pointer">پخش</button>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-sand/70 px-3.5 py-2.5 border border-transparent sound-option" data-sound-id="crystal_vibration">
+                <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer flex-1">
+                  <input type="radio" name="alarm-sound" value="crystal_vibration" class="accent-sage-600 cursor-pointer" />
+                  <span>زنگ کریستالی ارتعاش</span>
+                </label>
+                <button type="button" data-preview-sound="crystal_vibration" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-sage-700 shadow-sm cursor-pointer">پخش</button>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-sand/70 px-3.5 py-2.5 border border-transparent sound-option" data-sound-id="classic_bell">
+                <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer flex-1">
+                  <input type="radio" name="alarm-sound" value="classic_bell" class="accent-sage-600 cursor-pointer" />
+                  <span>زنگ هشدار کلاسیک</span>
+                </label>
+                <button type="button" data-preview-sound="classic_bell" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-sage-700 shadow-sm cursor-pointer">پخش</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Ringtone from Phone -->
+          <div class="rounded-2xl bg-gold-50/70 border border-gold-200/70 p-4 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-ink">انتخاب زنگ هشدار از گوشی خودت</p>
+                <p id="custom-sound-name" class="text-xs text-muted mt-0.5">فایلی از گوشی انتخاب نشده است</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="custom-sound-input" class="gold-gradient text-white px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-95 transition flex items-center gap-1.5">
+                  <i data-lucide="upload" class="h-3.5 w-3.5"></i>
+                  انتخاب فایل صوتی
+                </label>
+                <input id="custom-sound-input" type="file" accept="audio/*" class="hidden" />
+                <button id="preview-custom-sound-btn" type="button" class="hidden rounded-xl bg-white border border-gold-200 px-3 py-2 text-xs font-semibold text-gold-700 cursor-pointer">پخش</button>
+                <button id="clear-custom-sound-btn" type="button" class="hidden rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 cursor-pointer">حذف</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Permission & Full Alarm Test -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="request-notif-btn" type="button" class="rounded-xl bg-sage-600 hover:bg-sage-700 text-white px-4 py-2.5 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="bell" class="h-4 w-4"></i>
+                فعال‌سازی نوتیفیکیشن گوشی
+              </button>
+              <span id="notif-status-text" class="text-xs text-muted"></span>
+            </div>
+            <button id="test-full-alarm-btn" type="button" class="rounded-xl bg-sand hover:opacity-90 text-ink px-4 py-2.5 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="alarm-clock" class="h-4 w-4 text-gold-600"></i>
+              تست کامل آلارم و نوتیفیکیشن
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Auto-Delete Written Entries Setting -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+              <i data-lucide="trash-2" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-ink">پاک‌سازی خودکار نوشته‌ها</h3>
+              <p class="text-xs text-muted">
+                تعیین کن شکرگذاری روزانه، اتفاقات خوب، شکرگذاری سلامتی و تصویرسازی پس از چند روز به صورت خودکار پاک شوند
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <select id="auto-delete-select" class="flex-1 rounded-xl border border-gold-200 bg-cream px-4 py-3 text-sm font-semibold text-ink focus:border-gold-500 focus:outline-none">
+              <option value="0">غیرفعال (نگه‌داری همیشگی نوشته‌ها)</option>
+              <option value="1">پاک‌سازی خودکار پس از ۱ روز</option>
+              <option value="3">پاک‌سازی خودکار پس از ۳ روز</option>
+              <option value="7">پاک‌سازی خودکار پس از ۷ روز (یک هفته)</option>
+              <option value="14">پاک‌سازی خودکار پس از ۱۴ روز (دو هفته)</option>
+              <option value="30">پاک‌سازی خودکار پس از ۳۰ روز (یک ماه)</option>
+              <option value="custom">تعداد روز دلخواه...</option>
+            </select>
+
+            <div id="auto-delete-custom-wrap" class="hidden items-center gap-2">
+              <input id="auto-delete-custom-days" type="number" min="1" max="365" value="10" class="w-24 rounded-xl border border-gold-200 bg-cream px-3 py-3 text-sm font-bold text-center focus:outline-none" />
+              <span class="text-xs font-semibold text-muted">روز</span>
+            </div>
+
+            <button id="save-auto-delete-btn" type="button" class="gold-gradient text-white font-semibold px-5 py-3 rounded-xl text-sm shadow-gold hover:opacity-95 transition cursor-pointer">
+              ذخیره تنظیمات
+            </button>
+          </div>
+
+          <p id="auto-delete-status-label" class="text-xs text-muted leading-relaxed"></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 mobile-nav-surface backdrop-blur-md border-t border-gold-200/50 px-1.5 py-2 shadow-lg" aria-label="منوی پایین">
+    <div class="grid grid-cols-6 gap-0.5 max-w-lg mx-auto">
+      <button type="button" data-tab="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="home" class="h-4 w-4 mb-0.5"></i>
+        <span>خانه</span>
+      </button>
+      <button type="button" data-tab="planner" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="calendar-check-2" class="h-4 w-4 mb-0.5"></i>
+        <span>برنامه</span>
+      </button>
+      <button type="button" data-tab="journal" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="book-heart" class="h-4 w-4 mb-0.5"></i>
+        <span>تمرین</span>
+      </button>
+      <button type="button" data-tab="abundance" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="gem" class="h-4 w-4 mb-0.5"></i>
+        <span>فراوانی</span>
+      </button>
+      <button type="button" data-tab="gratitude40" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="flame" class="h-4 w-4 mb-0.5"></i>
+        <span>۴۰ روزه</span>
+      </button>
+      <button type="button" data-tab="principles" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition cursor-pointer">
+        <i data-lucide="compass" class="h-4 w-4 mb-0.5"></i>
+        <span>ارتعاش</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'noor_erteash_app_v2';
+
+      const POSITIVE_QUOTES = [
+        'من در هماهنگی کامل با فراوانی، آرامش و زیبایی‌های جهان هستم و هر روز اتفاقات شگفت‌انگیز را جذب می‌کنم.',
+        'امروز بهترین نسخه از خودم هستم؛ ذهنم آرام، قلبم شکرگزار و مسیرم روشن است.',
+        'جهان هستی هر لحظه در حال هماهنگ کردن بهترین فرصت‌ها و افراد برای رشد و شادی من است.',
+        'من لایق سلامتی کامل، عشق عمیق و ثروت بی‌پایان هستم و با آغوش باز آن‌ها را می‌پذیرم.',
+        'توجه من بر نعمت‌ها و زیبایی‌ها متمرکز است و هر روز دلایل بیشتری برای لبخند زدن پیدا می‌کنم.',
+        'احساس خوب من آهنربای معجزه‌های امروز است؛ آرامش و شوق در وجودم جریان دارد.',
+        'تمام قدم‌های کوچک امروز من با برکت، سهولت و موفقیت همراه هستند.'
+      ];
+
+      const ABUNDANCE_AFFIRMATIONS = [
+        'من به روی جریان بی‌پایان ثروت و فراوانی الهی باز هستم.',
+        'ثروت از راه‌های آسان، دلپذیر و غیرمنتظره وارد زندگی من می‌شود.',
+        'من با عشق و آرامش پول را دریافت می‌کنم و با لذت آن را در جریان می‌اندازم.',
+        'هر روز فرصت‌های تازه و پرخیر و برکت به سمت من جذب می‌شوند.',
+        'ذهن من سرشار از ایده‌های خلاقانه و ثروت‌آفرین است.',
+        'من سپاسگزار تمام نعمت‌هایی هستم که اکنون دارم و در راه رسیدن به من هستند.',
+        'فراوانی حق طبیعی من است و من آن را با آرامش تجربه می‌کنم.'
+      ];
+
+      const G40_SUGGESTIONS_POOL = [
+        'خدایا شکرت بابت سلامتی بدنم و نفس‌های آرامی که امروز می‌کشم.',
+        'سپاسگزارم بابت سقف امنی که بالای سرم دارم و آرامش خانه‌ام.',
+        'خدایا شکرت بابت چشم‌هایم که زیبایی‌ها و رنگ‌های دنیا را می‌بینند.',
+        'سپاسگزارم بابت یک لیوان آب گوارا و نعمت غذای سالمی که امروز نصیبم شد.',
+        'خدایا شکرت بابت لبخند و مهربانی عزیزانی که در زندگی‌ام حضور دارند.',
+        'سپاسگزارم بابت ذهن خلاقم که هر روز ایده‌ها و راه‌حل‌های تازه پیدا می‌کند.',
+        'خدایا شکرت بابت فرصت یک روز تازه برای رشد، یادگیری و شروع‌های قشنگ.',
+        'سپاسگزارم بابت تپش منظم قلبم که بی‌وقفه و با عشق برای زندگی من می‌تپد.',
+        'خدایا شکرت بابت تمام تجربه‌هایی که مرا قوی‌تر، آگاه‌تر و پخته‌تر کرده‌اند.',
+        'سپاسگزارم بابت حس آرامش و امیدی که امروز در دلم جریان دارد.',
+        'خدایا شکرت بابت دست‌هایم که قدرت کار کردن، ساختن و کمک به دیگران را دارند.',
+        'سپاسگزارم بابت پاهایم که مرا به هر مقصدی می‌رسانند و همراه من هستند.',
+        'خدایا شکرت بابت خواب راحت و استراحتی که به بدنم انرژی دوباره بخشید.',
+        'سپاسگزارم بابت نور خورشید و آسمان زیبایی که امروز تماشا کردم.',
+        'خدایا شکرت بابت برکت و رزق حلالی که از راه‌های مختلف به زندگی‌ام وارد می‌شود.',
+        'سپاسگزارم بابت گوش‌هایم که صدای موسیقی، طبیعت و عزیزانم را می‌شنوند.',
+        'خدایا شکرت بابت دوستانی که کنارشان احساس امنیت و صمیمیت دارم.',
+        'سپاسگزارم بابت قدرت انتخاب و اراده‌ای که برای ساختن آینده‌ام دارم.',
+        'خدایا شکرت بابت تکنولوژی و امکاناتی که کارهای روزمره‌ام را ساده‌تر کرده‌اند.',
+        'سپاسگزارم بابت عطر خوش چای یا قهوه‌ای که امروز با لذت نوشیدم.',
+        'خدایا شکرت بابت لحظه‌های سکوت و خلوت آرامی که با خودم دارم.',
+        'سپاسگزارم بابت یادگیری یک نکته جدید که دیدگاهم را نسبت به زندگی بازتر کرد.',
+        'خدایا شکرت بابت مهربانی غریبه‌ای که امروز حس خوبی به من منتقل کرد.',
+        'سپاسگزارم بابت لباس‌های تمیز و مرتبی که به من حس وقار و راحتی می‌دهند.',
+        'خدایا شکرت بابت سیستم ایمنی هوشمند بدنم که همیشه از من محافظت می‌کند.',
+        'سپاسگزارم بابت خاطرات شیرینی که یادآوری‌شان لبخند بر لبم می‌آورد.',
+        'خدایا شکرت بابت فرصت‌هایی که هنوز ندیده‌ام اما در راه رسیدن به من هستند.',
+        'سپاسگزارم بابت توانایی بخشش که قلبم را سبک و آرام نگه می‌دارد.',
+        'خدایا شکرت بابت طبیعت، درختان و هوایی که به من جان تازه می‌بخشد.',
+        'سپاسگزارم بابت انگیزه و اشتیاقی که برای رسیدن به اهدافم در وجودم هست.',
+        'خدایا شکرت بابت هماهنگی‌های زیبایی که بی‌دلیل و ناگهانی سر راهم قرار می‌گیرند.',
+        'سپاسگزارم بابت صدای خنده‌ای که امروز شنیدم و روحیه‌ام را عوض کرد.',
+        'خدایا شکرت بابت امنیت و آرامشی که در این لحظه تجربه می‌کنم.',
+        'سپاسگزارم بابت مهارت‌ها و استعدادهایی که به من هدیه داده شده است.',
+        'خدایا شکرت بابت کتاب‌ها و دانشی که مسیر زندگی‌ام را روشن‌تر می‌کنند.',
+        'سپاسگزارم بابت صبر و بردباری‌ام در برخورد با چالش‌های روزمره.',
+        'خدایا شکرت بابت حس قدردانی که هر روز ارتعاش مرا بالاتر می‌برد.',
+        'سپاسگزارم بابت انرژی مثبتی که می‌توانم با یک کلام زیبا به دیگران ببخشم.',
+        'خدایا شکرت بابت فراوانی نعمت‌ها در جهان و سهم بزرگی که من از آن دارم.',
+        'سپاسگزارم بابت سلامت و تندرستی اعضای خانواده‌ام و عزیزانم.',
+        'خدایا شکرت بابت زمان آزادی که می‌توانم صرف کارهای موردعلاقه‌ام کنم.',
+        'سپاسگزارم بابت حس اعتماد به نفسی که قدم به قدم در وجودم قوی‌تر می‌شود.',
+        'خدایا شکرت بابت باران، نسیم و تمام جلوه‌های زیبای آفرینش.',
+        'سپاسگزارم بابت کار و فعالیتی که باعث رشد و مفید بودنم می‌شود.',
+        'خدایا شکرت بابت هدایت درونی و احساسی که همیشه مسیر درست را نشانم می‌دهد.',
+        'سپاسگزارم بابت تمام مشکلاتی که در گذشته با خیر و خوشی حل شدند.',
+        'خدایا شکرت بابت حس زنده بودن و تجربه این لحظه بی‌تکرار.',
+        'سپاسگزارم بابت زیبایی‌های کوچکی که امروز با دقت بیشتری به آن‌ها توجه کردم.',
+        'خدایا شکرت بابت قلب مهربانم که می‌تواند عشق بورزد و عشق دریافت کند.',
+        'سپاسگزارم بابت امیدواری‌ام به فردایی که از امروز هم روشن‌تر و بهتر است.'
+      ];
+
+      function generateSessionG40Suggestions() {
+        const LAST_KEY = 'noor_erteash_last_g40_indices';
+        let lastSet = [];
+        try {
+          lastSet = JSON.parse(localStorage.getItem(LAST_KEY) || '[]');
+        } catch (e) {}
+        const allIndices = G40_SUGGESTIONS_POOL.map((_, i) => i);
+        // Prefer items not shown in the immediately previous open
+        let candidates = allIndices.filter(i => !lastSet.includes(i));
+        if (candidates.length < 10) candidates = allIndices.slice();
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = candidates[i];
+          candidates[i] = candidates[j];
+          candidates[j] = tmp;
+        }
+        const picked = candidates.slice(0, 10);
+        try {
+          localStorage.setItem(LAST_KEY, JSON.stringify(picked));
+        } catch (e) {}
+        return picked.map(i => G40_SUGGESTIONS_POOL[i]);
+      }
+
+      const sessionG40Suggestions = generateSessionG40Suggestions();
+
+      // Pure-JS offline Confetti (zero CDN dependency)
+      function launchConfetti(opts) {
+        try {
+          const count = (opts && opts.particleCount) || 60;
+          const canvas = document.createElement('canvas');
+          canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          document.body.appendChild(canvas);
+          const ctx = canvas.getContext('2d');
+          const colors = ['#E5B84B', '#2A7F74', '#E11D48', '#7C3AED', '#F59E0B', '#10B981'];
+          const originX = (opts && opts.origin && typeof opts.origin.x === 'number') ? opts.origin.x * canvas.width : canvas.width * 0.5;
+          const originY = (opts && opts.origin && typeof opts.origin.y === 'number') ? opts.origin.y * canvas.height : canvas.height * 0.6;
+          const pieces = [];
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 3 + Math.random() * 7;
+            pieces.push({
+              x: originX,
+              y: originY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 4,
+              size: 5 + Math.random() * 5,
+              color: colors[i % colors.length],
+              rot: Math.random() * 360,
+              vrot: (Math.random() - 0.5) * 12,
+              alpha: 1
+            });
+          }
+          let frame = 0;
+          function tick() {
+            frame++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+            for (let i = 0; i < pieces.length; i++) {
+              const p = pieces[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.18;
+              p.rot += p.vrot;
+              p.alpha -= 0.012;
+              if (p.alpha > 0) {
+                alive = true;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+              }
+            }
+            if (alive && frame < 110) {
+              requestAnimationFrame(tick);
+            } else {
+              canvas.remove();
+            }
+          }
+          requestAnimationFrame(tick);
+        } catch (e) {}
+      }
+
+      // Built-in Offline SVG Icons (100% reliable on every phone, zero external CDN needed)
+      const SVG_ICONS = {
+        'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
+        'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        'sun-medium': '<circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/>',
+        'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+        'bell-ring': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/>',
+        'bell-off': '<path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/>',
+        'bell': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+        'alarm-clock': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/>',
+        'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        'check-square': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>',
+        'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+        'calendar-check-2': '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/>',
+        'book-heart': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 13.5c-2.5-1.7-3.5-3-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 1.3-1 2.6-3.5 4.3Z"/>',
+        'gem': '<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
+        'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+        'compass': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+        'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+        'audio-lines': '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+        'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        'list-todo': '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+        'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        'heart-pulse': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+        'heart-handshake': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>',
+        'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+        'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+        'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        'save': '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+        'award': '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        'radio': '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+        'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+        'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+        'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+      };
+
+      function renderIcons() {
+        document.querySelectorAll('i[data-lucide]').forEach(el => {
+          const name = el.getAttribute('data-lucide');
+          const paths = SVG_ICONS[name] || SVG_ICONS['sparkles'];
+          const cls = el.getAttribute('class') || 'h-4 w-4';
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('class', cls);
+          svg.setAttribute('aria-hidden', 'true');
+          svg.innerHTML = paths;
+          el.replaceWith(svg);
+        });
+      }
+
+      const DEFAULT_G40_TIMES = [
+        '08:00', '09:30', '11:00', '12:30', '14:00',
+        '15:30', '17:00', '18:30', '20:00', '21:30'
+      ];
+
+      const COMPASS_GUIDANCE = {
+        joy: {
+          title: 'فرکانس عالی و هم‌راستا ✨',
+          text: 'تو دقیقاً در بالاترین نقطه جذب هستی! همین حس شادی و سپاسگزاری را چند لحظه در بدنت نگه دار و یک تصویر زیبا از خواسته‌ات در بخش «تصویرسازی» بنویس.'
+        },
+        calm: {
+          title: 'ارتعاش پایدار و مطمئن 🌿',
+          text: 'آرامش نشانه اعتماد به جریان زندگی است. همین حالا بابت سه چیز کوچک در اطرافت شکرگذاری کن تا این حس عمیق‌تر شود.'
+        },
+        hope: {
+          title: 'شتاب مثبت در مسیر رشد ☀️',
+          text: 'انگیزه تو یک موتور قدرتمند است! همین انرژی را به یک اقدام الهام‌بخش در بخش «برنامه‌ریزی» تبدیل کن.'
+        },
+        tired: {
+          title: 'زمان مهربانی با خود 🤍',
+          text: 'احساس خستگی به تو می‌گوید کمی سرعت را کم کن و به خودت استراحت بده. یک نفس عمیق بکش و در بخش «شکرگذاری سلامتی» بنویس چه چیزی را در بدنت دوست داری.'
+        },
+        worry: {
+          title: 'یادآوری تغییر کانون توجه 🧭',
+          text: 'یادت باشد: «توجه ما باورمون را میسازد». به جای تمرکز روی نگرانی، فقط یک اتفاق خوب کوچک امروز را به یاد بیاور و بنویس تا قطب‌نما دوباره به سمت آرامش بچرخد.'
+        }
+      };
+
+      const HORIZON_META = {
+        daily: { title: 'برنامه روزانه', subtitle: 'کارها، نیت‌ها و زنگ یادآوری امروزت را با آرامش بچین' },
+        weekly: { title: 'برنامه هفتگی', subtitle: 'اهداف کلیدی این هفته برای پیشرفت پیوسته' },
+        monthly: { title: 'برنامه ماهانه', subtitle: 'پروژه‌ها و عادت‌های مهم این ماه' },
+        yearly: { title: 'برنامه سالانه', subtitle: 'چشم‌انداز و رویاهای بزرگ امسال تو' }
+      };
+
+      const PRIORITY_LABEL = {
+        high: { text: 'اولویت بالا', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+        normal: { text: 'عادی', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+        inspired: { text: 'الهام‌بخش', cls: 'bg-gold-50 text-gold-700 border-gold-200' }
+      };
+
+      function abundanceAmountForDay(day) {
+        // Starts at 5 million on day 1, increases by 2 million each day
+        return 5 + (day - 1) * 2;
+      }
+
+      function getDefaultState() {
+        const now = Date.now();
+        const today = formatPersianDate(new Date());
+        return {
+          quoteIndex: Math.floor(Math.random() * POSITIVE_QUOTES.length),
+          activeTab: 'home',
+          activeHorizon: 'daily',
+          planFilter: 'all',
+          activeJournalSub: 'notes',
+          selectedAbundanceDay: 1,
+          settings: {
+            theme: 'default',
+            alarmSound: 'calm_chime', // built-in id or 'custom'
+            customSoundName: '',
+            customSoundDataUrl: '',
+            autoDeleteDays: 0 // 0 = disabled
+          },
+          plans: {
+            daily: [
+              { id: 'd1', text: '۱۰ دقیقه مراقبه صبحگاهی و تنفس عمیق', priority: 'inspired', done: false, alarmEnabled: true, alarmTime: '08:00' },
+              { id: 'd2', text: 'نوشتن ۳ مورد شکرگذاری روزانه', priority: 'high', done: false, alarmEnabled: false, alarmTime: '21:00' }
+            ],
+            weekly: [
+              { id: 'w1', text: 'مطالعه یک فصل از کتاب رشد فردی', priority: 'inspired', done: false, alarmEnabled: false, alarmTime: '' },
+              { id: 'w2', text: 'پیاده‌روی در طبیعت و ثبت اتفاقات خوب', priority: 'normal', done: false, alarmEnabled: false, alarmTime: '' }
+            ],
+            monthly: [
+              { id: 'm1', text: 'تکمیل دوره ۲۱ روزه بازی فراوانی', priority: 'high', done: false, alarmEnabled: false, alarmTime: '' }
+            ],
+            yearly: [
+              { id: 'y1', text: 'ساختن سبک زندگی آرام، سالم و سرشار از فراوانی', priority: 'inspired', done: false, alarmEnabled: false, alarmTime: '' }
+            ]
+          },
+          notes: [
+            {
+              id: 'n1',
+              title: 'شروع دفترچه ارتعاش من',
+              body: 'امروز تصمیم گرفتم با آگاهی بیشتر روی افکار و احساساتم تمرکز کنم و هر روز قدمی به سمت خواسته‌هایم بردارم.',
+              date: today,
+              createdAt: now,
+              hasVoice: false
+            }
+          ],
+          gratitudes: [
+            { id: 'g1', text: 'خدایا شکرت بابت آرامش امروز و فرصت‌های تازه‌ای که در مسیرم قرار می‌گیرد.', date: today, createdAt: now }
+          ],
+          healthGratitudes: [
+            { id: 'h1', text: 'عاشق تپش منظم قلبم و انرژی بدنم هستم که هر روز مرا در تجربه زندگی همراهی می‌کند.', date: today, createdAt: now }
+          ],
+          goodEvents: [
+            { id: 'e1', text: 'شروع روز با یک حس خوب و نیت مثبت', mood: 'آرامش عمیق', date: today, createdAt: now }
+          ],
+          beautifulImages: [
+            { id: 'b1', text: 'خودم را در یک صبح آفتابی و آرام می‌بینم که با لبخند و رضایت، فنجان چای گرمم را می‌نوشم و از زیبایی زندگی لذت می‌برم.', date: today, createdAt: now }
+          ],
+          inspiringSelfImages: [
+            { id: 's1', text: 'من انسانی آرام، باانگیزه و خوش‌قلب هستم که حضورم به اطرافیانم امید، اعتمادبه‌نفس و انرژی مثبت می‌بخشد.', date: today, createdAt: now }
+          ],
+          abundance: {
+            completedDays: {}
+          },
+          gratitude40: {
+            selectedDay: 1,
+            alarmEnabled: true,
+            times: DEFAULT_G40_TIMES.slice(),
+            days: {} // { "1": [{ id, text, time, createdAt }] }
+          }
+        };
+      }
+
+      function loadState() {
+        const def = getDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('noor_erteash_app_v1');
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(def, parsed, {
+            settings: Object.assign(def.settings, parsed.settings || {}),
+            plans: Object.assign(def.plans, parsed.plans || {}),
+            abundance: Object.assign(def.abundance, parsed.abundance || {}),
+            gratitude40: Object.assign(def.gratitude40, parsed.gratitude40 || {})
+          });
+          if (!Array.isArray(merged.gratitude40.times) || merged.gratitude40.times.length !== 10) {
+            merged.gratitude40.times = DEFAULT_G40_TIMES.slice();
+          }
+          // Requirement: Always start on Home after seeing the opening positive quote
+          merged.activeTab = 'home';
+          return merged;
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function saveState() {
+        try {
+          const clone = JSON.parse(JSON.stringify(state));
+          if (Array.isArray(clone.notes)) {
+            clone.notes = clone.notes.map(n => {
+              const copy = Object.assign({}, n);
+              delete copy.audioUrl;
+              return copy;
+            });
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+          syncNativeAndroidAlarms(true);
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      function toPersianDigits(num) {
+        const map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, d => map[Number(d)]);
+      }
+
+      function normalizePersianText(str) {
+        return String(str || '')
+          .trim()
+          .replace(/\s+/g, ' ')
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/[\u200c\u064b-\u065f]/g, '')
+          .toLowerCase();
+      }
+
+      function formatPersianDate(date) {
+        try {
+          return new Intl.DateTimeFormat('fa-IR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(date);
+        } catch (e) {
+          return date.toLocaleDateString();
+        }
+      }
+
+      function formatClockHHMM(date) {
+        const hh = String(date.getHours()).padStart(2, '0');
+        const mm = String(date.getMinutes()).padStart(2, '0');
+        return hh + ':' + mm;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      let state = loadState();
+      let pendingConfirmAction = null;
+
+      // ==================== AUTO-DELETE EXPIRED ENTRIES ====================
+
+      function runAutoCleanup(silent) {
+        const days = Number(state.settings.autoDeleteDays || 0);
+        if (!days || days <= 0) return 0;
+        const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+        const targetKeys = ['gratitudes', 'healthGratitudes', 'goodEvents', 'beautifulImages', 'inspiringSelfImages'];
+        let removed = 0;
+        targetKeys.forEach(k => {
+          const arr = state[k] || [];
+          const kept = arr.filter(item => {
+            const ts = Number(item.createdAt || Date.now());
+            return ts >= cutoff;
+          });
+          removed += (arr.length - kept.length);
+          state[k] = kept;
+        });
+        if (removed > 0) {
+          saveState();
+          if (!silent) {
+            showToast(toPersianDigits(removed) + ' نوشته قدیمی‌تر از ' + toPersianDigits(days) + ' روز به صورت خودکار پاک شد');
+          }
+        }
+        return removed;
+      }
+
+      // ==================== THEME ENGINE ====================
+
+      function applyTheme(themeId) {
+        const valid = ['default', 'dark', 'amethyst', 'rose'];
+        const chosen = valid.includes(themeId) ? themeId : 'default';
+        state.settings.theme = chosen;
+        document.documentElement.setAttribute('data-theme', chosen);
+        document.querySelectorAll('.theme-pick-btn').forEach(btn => {
+          const active = btn.dataset.themePick === chosen;
+          btn.classList.toggle('border-gold-500', active);
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-gold-400', active);
+          btn.classList.toggle('border-transparent', !active);
+        });
+      }
+
+      // ==================== ALARM SOUND & NOTIFICATION ENGINE ====================
+
+      let audioCtx = null;
+      let activeAlarmInterval = null;
+      let activeCustomAudio = null;
+      let snoozeTimeout = null;
+      let lastAlarmPayload = null;
+      const firedMinuteKeys = new Set();
+
+      function getAudioContext() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSynthesizedTone(soundId) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const sequences = {
+          calm_chime: [
+            { f: 523.25, t: 0, d: 0.35, type: 'sine' },
+            { f: 659.25, t: 0.25, d: 0.35, type: 'sine' },
+            { f: 783.99, t: 0.5, d: 0.55, type: 'sine' }
+          ],
+          sunrise_melody: [
+            { f: 440, t: 0, d: 0.25, type: 'triangle' },
+            { f: 554.37, t: 0.22, d: 0.25, type: 'triangle' },
+            { f: 659.25, t: 0.44, d: 0.3, type: 'triangle' },
+            { f: 880, t: 0.72, d: 0.5, type: 'sine' }
+          ],
+          crystal_vibration: [
+            { f: 587.33, t: 0, d: 0.45, type: 'sine' },
+            { f: 880, t: 0.3, d: 0.45, type: 'sine' },
+            { f: 1174.66, t: 0.6, d: 0.6, type: 'sine' }
+          ],
+          classic_bell: [
+            { f: 800, t: 0, d: 0.14, type: 'square' },
+            { f: 800, t: 0.2, d: 0.14, type: 'square' },
+            { f: 1000, t: 0.42, d: 0.22, type: 'square' }
+          ]
+        };
+        const notes = sequences[soundId] || sequences.calm_chime;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + n.t + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
+        });
+      }
+
+      function previewAlarmSound(soundId) {
+        stopActiveAlarmAudio();
+        if (soundId === 'custom' && state.settings.customSoundDataUrl) {
+          try {
+            activeCustomAudio = new Audio(state.settings.customSoundDataUrl);
+            activeCustomAudio.play().catch(() => {});
+          } catch (e) {}
+        } else {
+          playSynthesizedTone(soundId || state.settings.alarmSound);
+        }
+      }
+
+      function stopActiveAlarmAudio() {
+        if (activeAlarmInterval) {
+          clearInterval(activeAlarmInterval);
+          activeAlarmInterval = null;
+        }
+        if (activeCustomAudio) {
+          try {
+            activeCustomAudio.pause();
+            activeCustomAudio.currentTime = 0;
+          } catch (e) {}
+          activeCustomAudio = null;
+        }
+      }
+
+      function fireBrowserNotification(title, body) {
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+          }
+        } catch (e) {
+          // Ignore if browser blocks Notification in sandboxed preview
+        }
+      }
+
+      function triggerAlarm(badge, title, body) {
+        lastAlarmPayload = { badge, title, body };
+        stopActiveAlarmAudio();
+
+        // Start ringing sound loop
+        const soundId = state.settings.alarmSound || 'calm_chime';
+        if (soundId === 'custom' && state.settings.customSoundDataUrl) {
+          try {
+            activeCustomAudio = new Audio(state.settings.customSoundDataUrl);
+            activeCustomAudio.loop = true;
+            activeCustomAudio.play().catch(() => playSynthesizedTone('calm_chime'));
+          } catch (e) {
+            playSynthesizedTone('calm_chime');
+          }
+        } else {
+          playSynthesizedTone(soundId);
+          activeAlarmInterval = setInterval(() => playSynthesizedTone(soundId), 2000);
+        }
+
+        // Vibrate if phone supports it
+        try {
+          if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+        } catch (e) {}
+
+        // Browser notification
+        fireBrowserNotification(title, body);
+
+        // In-app Alarm Modal
+        document.getElementById('alarm-ring-badge').textContent = badge;
+        document.getElementById('alarm-ring-title').textContent = title;
+        document.getElementById('alarm-ring-body').textContent = body;
+        const modal = document.getElementById('alarm-ring-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        renderIcons();
+      }
+
+      // ==================== NATIVE ANDROID CAPACITOR LOCAL NOTIFICATIONS BRIDGE ====================
+      function getNativeLocalNotifications() {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+            return window.Capacitor.Plugins.LocalNotifications;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      let nativeChannelReady = false;
+      async function ensureNativeChannel(plugin) {
+        if (nativeChannelReady || !plugin || typeof plugin.createChannel !== 'function') return;
+        try {
+          await plugin.createChannel({
+            id: 'noor_alarms',
+            name: 'آلارم و یادآوری نور و ارتعاش',
+            description: 'یادآوری دقیق برنامه‌ها و چالش ۴۰ روزه شکرگذاری حتی هنگام بسته بودن برنامه',
+            importance: 5,
+            visibility: 1,
+            vibration: true,
+            lights: true
+          });
+          nativeChannelReady = true;
+        } catch (e) {}
+      }
+
+      async function requestNativeNotificationPermission() {
+        const plugin = getNativeLocalNotifications();
+        if (!plugin) return null;
+        try {
+          await ensureNativeChannel(plugin);
+          const res = await plugin.requestPermissions();
+          return res && res.display === 'granted';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function syncNativeAndroidAlarms(silent) {
+        const plugin = getNativeLocalNotifications();
+        if (!plugin) return;
+        try {
+          await ensureNativeChannel(plugin);
+          let perm = await plugin.checkPermissions();
+          if (!perm || perm.display !== 'granted') {
+            if (!silent) {
+              perm = await plugin.requestPermissions();
+            }
+          }
+          if (!perm || perm.display !== 'granted') return;
+
+          // Clear existing scheduled alarms before re-registering current list
+          const pending = await plugin.getPending();
+          if (pending && Array.isArray(pending.notifications) && pending.notifications.length) {
+            await plugin.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+          }
+
+          const toSchedule = [];
+          let nextId = 1001;
+
+          // 1. Schedule all active Planner alarms (Daily/Weekly/Monthly/Yearly)
+          ['daily', 'weekly', 'monthly', 'yearly'].forEach(h => {
+            (state.plans[h] || []).forEach(task => {
+              if (!task.done && task.alarmEnabled && task.alarmTime && /^\d{2}:\d{2}$/.test(task.alarmTime)) {
+                const parts = task.alarmTime.split(':').map(Number);
+                toSchedule.push({
+                  id: nextId++,
+                  title: '⏰ یادآوری برنامه: نور و ارتعاش',
+                  body: task.text,
+                  channelId: 'noor_alarms',
+                  schedule: {
+                    on: { hour: parts[0], minute: parts[1] },
+                    repeats: true,
+                    allowWhileIdle: true
+                  }
+                });
+              }
+            });
+          });
+
+          // 2. Schedule 40-Day Gratitude Challenge (10 daily slots)
+          if (state.gratitude40 && state.gratitude40.alarmEnabled) {
+            (state.gratitude40.times || []).forEach((t, idx) => {
+              if (t && /^\d{2}:\d{2}$/.test(t)) {
+                const parts = t.split(':').map(Number);
+                toSchedule.push({
+                  id: 2001 + idx,
+                  title: '💖 چالش ۴۰ روزه شکرگذاری — نوبت ' + toPersianDigits(idx + 1),
+                  body: 'وقت شکرگذاری غیرتکراری رسید! همین حالا یک نعمت تازه ثبت کن.',
+                  channelId: 'noor_alarms',
+                  schedule: {
+                    on: { hour: parts[0], minute: parts[1] },
+                    repeats: true,
+                    allowWhileIdle: true
+                  }
+                });
+              }
+            });
+          }
+
+          if (toSchedule.length) {
+            await plugin.schedule({ notifications: toSchedule });
+          }
+        } catch (e) {
+          // Silently fall back to in-app timer if native API is unavailable
+        }
+      }
+
+      async function scheduleNativeTestNotification(title, body) {
+        const plugin = getNativeLocalNotifications();
+        if (!plugin) return false;
+        try {
+          const ok = await requestNativeNotificationPermission();
+          if (!ok) return false;
+          await plugin.schedule({
+            notifications: [{
+              id: 9999,
+              title: title,
+              body: body,
+              channelId: 'noor_alarms',
+              schedule: {
+                at: new Date(Date.now() + 4000),
+                allowWhileIdle: true
+              }
+            }]
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function checkScheduledAlarms() {
+        const now = new Date();
+        const hhmm = formatClockHHMM(now);
+        const dayStamp = now.toISOString().slice(0, 10);
+
+        // 1. Check Planner tasks across all horizons
+        ['daily', 'weekly', 'monthly', 'yearly'].forEach(h => {
+          (state.plans[h] || []).forEach(task => {
+            if (!task.done && task.alarmEnabled && task.alarmTime === hhmm) {
+              const key = 'plan_' + task.id + '_' + dayStamp + '_' + hhmm;
+              if (!firedMinuteKeys.has(key)) {
+                firedMinuteKeys.add(key);
+                triggerAlarm(
+                  'یادآوری برنامه‌ریزی (' + toPersianDigits(hhmm) + ')',
+                  'زمان انجام کار تو رسید!',
+                  task.text
+                );
+              }
+            }
+          });
+        });
+
+        // 2. Check 40-Day Gratitude Challenge (runs across all 40 days when enabled)
+        if (state.gratitude40 && state.gratitude40.alarmEnabled) {
+          (state.gratitude40.times || []).forEach((t, idx) => {
+            if (t === hhmm) {
+              const key = 'g40_' + idx + '_' + dayStamp + '_' + hhmm;
+              if (!firedMinuteKeys.has(key)) {
+                firedMinuteKeys.add(key);
+                triggerAlarm(
+                  'چالش ۴۰ روزه شکرگذاری — نوبت ' + toPersianDigits(idx + 1),
+                  'وقت شکرگذاری غیرتکراری رسید! 💖',
+                  'همین حالا یک نعمت تازه را در چالش ۴۰ روزه شکرگذاری ثبت کن و ارتعاشت را بالا ببر.'
+                );
+              }
+            }
+          });
+        }
+      }
+
+      // Voice / Mic Runtime State (in-memory)
+      let recognition = null;
+      let isListeningSpeech = false;
+      let speechBaseText = '';
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let isRecordingAudio = false;
+      let pendingAudioUrl = null;
+      let recordSeconds = 0;
+      let recordTimer = null;
+
+      // ==================== RENDERING ====================
+
+      function renderAll() {
+        applyTheme(state.settings.theme);
+        renderDateAndQuotes();
+        renderNavigation();
+        renderHome();
+        renderPlanner();
+        renderJournal();
+        renderAbundance();
+        renderGratitude40();
+        renderSettings();
+        renderIcons();
+      }
+
+      function renderDateAndQuotes() {
+        document.getElementById('today-date-label').textContent = formatPersianDate(new Date());
+        const q = POSITIVE_QUOTES[state.quoteIndex % POSITIVE_QUOTES.length];
+        document.getElementById('welcome-quote-text').textContent = q;
+        document.getElementById('hero-quote-text').textContent = q;
+      }
+
+      function renderNavigation() {
+        const titles = {
+          home: 'خانه و انرژی روز',
+          planner: 'برنامه‌ریزی و آلارم',
+          journal: 'تمرین و یادداشت',
+          abundance: 'بازی فراوانی ۲۱ روزه',
+          gratitude40: 'چالش ۴۰ روزه شکرگذاری',
+          principles: 'اصول ارتعاش',
+          settings: 'تنظیمات برنامه'
+        };
+        document.getElementById('page-title').textContent = titles[state.activeTab] || 'نور و ارتعاش';
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== 'tab-' + state.activeTab);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('bg-sage-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-muted', !active);
+          btn.classList.toggle('hover:bg-sand', !active);
+        });
+
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('text-sage-600', active);
+          btn.classList.toggle('bg-sage-50', active);
+          btn.classList.toggle('text-muted', !active);
+        });
+
+        const settingsBtn = document.getElementById('header-settings-btn');
+        if (settingsBtn) {
+          settingsBtn.classList.toggle('ring-2', state.activeTab === 'settings');
+          settingsBtn.classList.toggle('ring-gold-500', state.activeTab === 'settings');
+        }
+      }
+
+      function countCompletedG40Days() {
+        const days = (state.gratitude40 && state.gratitude40.days) || {};
+        let count = 0;
+        for (let d = 1; d <= 40; d++) {
+          if (Array.isArray(days[String(d)]) && days[String(d)].length >= 10) count++;
+        }
+        return count;
+      }
+
+      function renderHome() {
+        const daily = state.plans.daily || [];
+        const dailyDone = daily.filter(t => t.done).length;
+        document.getElementById('stat-daily-tasks').textContent =
+          toPersianDigits(dailyDone) + '/' + toPersianDigits(daily.length);
+
+        const completedCount = Object.keys(state.abundance.completedDays || {}).length;
+        document.getElementById('stat-abundance-day').textContent =
+          toPersianDigits(completedCount) + '/۲۱';
+
+        document.getElementById('stat-gratitude40-day').textContent =
+          toPersianDigits(countCompletedG40Days()) + '/۴۰';
+
+        const totalGrat = (state.gratitudes || []).length + (state.healthGratitudes || []).length;
+        document.getElementById('stat-gratitude-count').textContent =
+          toPersianDigits(totalGrat) + ' شکرگذاری ثبت‌شده';
+        document.getElementById('stat-good-events').textContent =
+          toPersianDigits((state.goodEvents || []).length);
+
+        const tasksContainer = document.getElementById('home-tasks-preview');
+        if (!daily.length) {
+          tasksContainer.innerHTML = '<p class="text-xs text-muted py-3 text-center">هنوز برنامه‌ای برای امروز ثبت نکرده‌ای.</p>';
+        } else {
+          tasksContainer.innerHTML = daily.slice(0, 4).map(item => `
+            <label class="flex items-center justify-between gap-2.5 rounded-xl bg-cream px-3 py-2.5 cursor-pointer hover:opacity-90 transition">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" data-home-toggle-task="${item.id}" ${item.done ? 'checked' : ''} class="h-4 w-4 rounded accent-sage-600 cursor-pointer shrink-0" />
+                <span class="text-xs sm:text-sm truncate ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">${escapeHtml(item.text)}</span>
+              </span>
+              ${item.alarmEnabled && item.alarmTime ? `<span class="inline-flex items-center gap-1 rounded-lg bg-gold-50 px-2 py-0.5 text-[10px] font-bold text-gold-700 shrink-0"><i data-lucide="alarm-clock" class="h-3 w-3"></i>${toPersianDigits(item.alarmTime)}</span>` : ''}
+            </label>
+          `).join('');
+        }
+
+        const eventsContainer = document.getElementById('home-events-preview');
+        const events = state.goodEvents || [];
+        if (!events.length) {
+          eventsContainer.innerHTML = '<p class="text-xs text-muted py-2 text-center">اولین اتفاق خوب امروزت را ثبت کن ✨</p>';
+        } else {
+          eventsContainer.innerHTML = events.slice(0, 3).map(ev => `
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-gold-50/70 border border-gold-100/60 px-3 py-2">
+              <span class="text-xs text-ink font-medium truncate">${escapeHtml(ev.text)}</span>
+              <span class="text-[10px] font-semibold text-gold-700 shrink-0">${escapeHtml(ev.mood || 'خوب')}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderPlanner() {
+        const h = state.activeHorizon;
+        const meta = HORIZON_META[h];
+        document.getElementById('planner-horizon-title').textContent = meta.title;
+        document.getElementById('planner-horizon-subtitle').textContent = meta.subtitle;
+
+        document.querySelectorAll('.horizon-btn').forEach(btn => {
+          const active = btn.dataset.horizon === h;
+          btn.classList.toggle('bg-sage-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-muted', !active);
+          btn.classList.toggle('hover:bg-sand', !active);
+        });
+
+        document.querySelectorAll('.plan-filter-btn').forEach(btn => {
+          const active = btn.dataset.planFilter === state.planFilter;
+          btn.classList.toggle('bg-sage-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-sand', !active);
+          btn.classList.toggle('text-muted', !active);
+        });
+
+        const list = state.plans[h] || [];
+        const doneCount = list.filter(t => t.done).length;
+        const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+        document.getElementById('planner-progress-badge').textContent = toPersianDigits(pct) + '٪ تکمیل';
+        document.getElementById('planner-progress-bar').style.width = pct + '%';
+
+        const filtered = list.filter(item => {
+          if (state.planFilter === 'active') return !item.done;
+          if (state.planFilter === 'done') return item.done;
+          return true;
+        });
+
+        document.getElementById('planner-count-label').textContent = toPersianDigits(filtered.length) + ' مورد';
+
+        const container = document.getElementById('planner-list');
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="glass-card rounded-3xl p-8 text-center">
+              <p class="text-sm font-semibold text-muted">موردی در این بخش نیست. یک هدف جدید اضافه کن!</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(item => {
+          const p = PRIORITY_LABEL[item.priority] || PRIORITY_LABEL.normal;
+          const hasAlarm = Boolean(item.alarmEnabled && item.alarmTime);
+          return `
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                <input type="checkbox" data-toggle-plan="${item.id}" ${item.done ? 'checked' : ''} class="h-5 w-5 rounded-md accent-sage-600 shrink-0 cursor-pointer" />
+                <span class="text-sm leading-relaxed break-words ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">${escapeHtml(item.text)}</span>
+              </label>
+              <div class="flex items-center justify-end gap-2 shrink-0 flex-wrap">
+                <div class="flex items-center gap-1 rounded-xl bg-sand/70 px-2 py-1">
+                  <button type="button" data-toggle-task-alarm="${item.id}" class="p-1 rounded-lg transition cursor-pointer ${hasAlarm ? 'text-gold-600' : 'text-muted'}" title="${hasAlarm ? 'آلارم فعال است (برای خاموش کردن بزن)' : 'فعال کردن آلارم'}">
+                    <i data-lucide="${hasAlarm ? 'bell-ring' : 'bell-off'}" class="h-4 w-4"></i>
+                  </button>
+                  <input type="time" data-edit-task-time="${item.id}" value="${escapeHtml(item.alarmTime || '09:00')}" class="bg-transparent text-xs font-bold text-ink focus:outline-none w-20 cursor-pointer" />
+                </div>
+                <span class="hidden sm:inline-block rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${p.cls}">${p.text}</span>
+                <button type="button" data-delete-plan="${item.id}" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="حذف">
+                  <i data-lucide="trash-2" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderJournal() {
+        const sub = state.activeJournalSub;
+        document.querySelectorAll('.jsub-btn').forEach(btn => {
+          const active = btn.dataset.jsub === sub;
+          btn.classList.toggle('bg-gold-500', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-muted', !active);
+          btn.classList.toggle('hover:bg-sand', !active);
+        });
+
+        document.querySelectorAll('.jsub-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'jsub-' + sub);
+        });
+
+        const notesEl = document.getElementById('notes-list');
+        if (!state.notes.length) {
+          notesEl.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-xs text-muted">هنوز یادداشتی ثبت نکرده‌ای.</div>';
+        } else {
+          notesEl.innerHTML = state.notes.map(n => `
+            <article class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-ink">${escapeHtml(n.title || 'یادداشت روزانه')}</h4>
+                  <span class="text-[11px] text-muted">${escapeHtml(n.date || '')}</span>
+                </div>
+                <button type="button" data-delete-item="notes:${n.id}" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="حذف">
+                  <i data-lucide="trash-2" class="h-4 w-4"></i>
+                </button>
+              </div>
+              ${n.body ? `<p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line">${escapeHtml(n.body)}</p>` : ''}
+              ${n.audioUrl ? `<audio controls src="${n.audioUrl}" class="w-full h-9 mt-1"></audio>` : (n.hasVoice ? `<div class="inline-flex items-center gap-1.5 rounded-lg bg-gold-50 px-2.5 py-1 text-[11px] text-gold-700 font-medium"><i data-lucide="mic" class="h-3.5 w-3.5"></i> یادداشت همراه با صدا</div>` : '')}
+            </article>
+          `).join('');
+        }
+
+        renderSimpleList('gratitude-list', state.gratitudes, 'gratitudes', 'rose', 'هنوز شکرگذاری روزانه‌ای ثبت نشده است.');
+        renderSimpleList('health-list', state.healthGratitudes, 'healthGratitudes', 'sage', 'اولین شکرگذاری برای سلامتی بدنت را بنویس.');
+
+        const evEl = document.getElementById('events-list');
+        if (!state.goodEvents.length) {
+          evEl.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-xs text-muted">اولین اتفاق خوب امروزت را ثبت کن ✨</div>';
+        } else {
+          evEl.innerHTML = state.goodEvents.map(ev => `
+            <div class="glass-card rounded-2xl p-4 flex items-start justify-between gap-3 shadow-sm">
+              <div class="space-y-1">
+                <p class="text-sm font-medium text-ink leading-relaxed">${escapeHtml(ev.text)}</p>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full bg-gold-50 border border-gold-200 px-2.5 py-0.5 text-[11px] font-semibold text-gold-700">${escapeHtml(ev.mood || 'شادی')}</span>
+                  <span class="text-[11px] text-muted">${escapeHtml(ev.date || '')}</span>
+                </div>
+              </div>
+              <button type="button" data-delete-item="goodEvents:${ev.id}" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition shrink-0 cursor-pointer" title="حذف">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+
+        renderSimpleList('beautiful-images-list', state.beautifulImages, 'beautifulImages', 'indigo', 'هنوز تصویر زیبایی ننوشته‌ای.');
+        renderSimpleList('inspiring-self-list', state.inspiringSelfImages, 'inspiringSelfImages', 'gold', 'هنوز تصویر الهام‌بخش از خودت ننوشته‌ای.');
+      }
+
+      function renderSimpleList(containerId, items, stateKey, tone, emptyText) {
+        const el = document.getElementById(containerId);
+        if (!items || !items.length) {
+          el.innerHTML = `<div class="rounded-2xl bg-sand/60 p-5 text-center text-xs text-muted">${emptyText}</div>`;
+          return;
+        }
+        const accentMap = {
+          rose: 'border-r-4 border-r-rose-400',
+          sage: 'border-r-4 border-r-sage-500',
+          indigo: 'border-r-4 border-r-indigo-400',
+          gold: 'border-r-4 border-r-gold-500'
+        };
+        const borderCls = accentMap[tone] || '';
+        el.innerHTML = items.map(item => `
+          <div class="glass-card rounded-2xl p-4 flex items-start justify-between gap-3 shadow-sm ${borderCls}">
+            <div class="space-y-1">
+              <p class="text-sm text-ink leading-relaxed whitespace-pre-line">${escapeHtml(item.text)}</p>
+              <span class="block text-[11px] text-muted">${escapeHtml(item.date || '')}</span>
+            </div>
+            <button type="button" data-delete-item="${stateKey}:${item.id}" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition shrink-0 cursor-pointer" title="حذف">
+              <i data-lucide="trash-2" class="h-4 w-4"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function renderAbundance() {
+        const completed = state.abundance.completedDays || {};
+        const completedNums = Object.keys(completed).map(Number).filter(n => n >= 1 && n <= 21);
+        const completedCount = completedNums.length;
+        const totalMillions = completedNums.reduce((sum, d) => sum + abundanceAmountForDay(d), 0);
+
+        let nextDay = 1;
+        for (let i = 1; i <= 21; i++) {
+          if (!completed[String(i)]) {
+            nextDay = i;
+            break;
+          }
+          if (i === 21) nextDay = 21;
+        }
+
+        const sel = state.selectedAbundanceDay || nextDay;
+        const selKey = String(sel);
+        const isDone = Boolean(completed[selKey]);
+        const dayAmount = abundanceAmountForDay(sel);
+
+        document.getElementById('abundance-progress-text').textContent =
+          toPersianDigits(completedCount) + ' از ۲۱ روز';
+        document.getElementById('abundance-total-money').textContent =
+          toPersianDigits(totalMillions) + ' میلیون تومان';
+        document.getElementById('abundance-current-day-label').textContent =
+          completedCount === 21 ? 'تکمیل شد! 🏆' : 'روز ' + toPersianDigits(nextDay);
+        document.getElementById('abundance-progress-bar').style.width =
+          Math.round((completedCount / 21) * 100) + '%';
+
+        const celebBtn = document.getElementById('show-celebration-again-btn');
+        if (completedCount === 21) {
+          celebBtn.classList.remove('hidden');
+          celebBtn.classList.add('flex');
+        } else {
+          celebBtn.classList.add('hidden');
+          celebBtn.classList.remove('flex');
+        }
+
+        document.getElementById('abundance-day-badge').textContent =
+          'روز ' + toPersianDigits(sel) + ' از ۲۱';
+        document.getElementById('abundance-day-amount').textContent =
+          'واریزی امروز: ' + toPersianDigits(dayAmount) + ' میلیون تومان';
+        document.getElementById('abundance-day-status').textContent =
+          isDone ? 'انجام شده ✓' : 'آماده انجام';
+        document.getElementById('abundance-day-affirmation').textContent =
+          ABUNDANCE_AFFIRMATIONS[(sel - 1) % ABUNDANCE_AFFIRMATIONS.length];
+
+        const textarea = document.getElementById('abundance-spend-input');
+        textarea.value = isDone ? (completed[selKey].text || '') : '';
+        document.getElementById('abundance-complete-btn').innerHTML = isDone
+          ? '<i data-lucide="check-circle-2" class="h-4 w-4"></i> بروزرسانی نوشته این روز'
+          : '<i data-lucide="check-circle-2" class="h-4 w-4"></i> ثبت و تکمیل روز ' + toPersianDigits(sel);
+
+        const grid = document.getElementById('abundance-grid');
+        let html = '';
+        for (let d = 1; d <= 21; d++) {
+          const done = Boolean(completed[String(d)]);
+          const isSelected = d === sel;
+          const amt = abundanceAmountForDay(d);
+          let cls = 'bg-cream border-gold-200/70 text-ink hover:border-gold-400';
+          if (done) {
+            cls = 'bg-sage-600 border-sage-600 text-white';
+          } else if (d === nextDay) {
+            cls = 'bg-gold-50 border-gold-500 text-gold-700';
+          }
+          if (isSelected) {
+            cls += ' ring-2 ring-gold-500 ring-offset-2';
+          }
+          html += `
+            <button type="button" data-abundance-day="${d}" class="rounded-2xl border p-2.5 text-center transition cursor-pointer ${cls}">
+              <div class="text-xs font-extrabold">روز ${toPersianDigits(d)}</div>
+              <div class="text-[10px] mt-0.5 opacity-90">${toPersianDigits(amt)} م</div>
+            </button>
+          `;
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderGratitude40() {
+        const g40 = state.gratitude40;
+        const selDay = g40.selectedDay || 1;
+        const dayEntries = (g40.days && g40.days[String(selDay)]) || [];
+        const completedDays = countCompletedG40Days();
+
+        document.getElementById('g40-days-done').textContent = toPersianDigits(completedDays) + ' از ۴۰ روز';
+        document.getElementById('g40-today-progress').textContent = toPersianDigits(dayEntries.length) + ' از ۱۰ مرتبه';
+        document.getElementById('g40-alarm-status-label').textContent = g40.alarmEnabled ? 'فعال برای ۴۰ روز' : 'خاموش';
+        document.getElementById('g40-progress-bar').style.width = Math.round((completedDays / 40) * 100) + '%';
+
+        document.getElementById('g40-alarm-master-toggle').checked = Boolean(g40.alarmEnabled);
+        document.getElementById('g40-selected-day-badge').textContent = 'روز ' + toPersianDigits(selDay) + ' از ۴۰';
+        document.getElementById('g40-day-counter-badge').textContent = toPersianDigits(dayEntries.length) + ' / ۱۰';
+
+        const nextSlotNum = Math.min(dayEntries.length + 1, 10);
+        const inputEl = document.getElementById('g40-entry-input');
+        inputEl.placeholder = dayEntries.length >= 10
+          ? 'هر ۱۰ شکرگذاری غیرتکراری این روز کامل شد! ✨'
+          : 'شکرگذاری تازه و غیرتکراری شماره ' + toPersianDigits(nextSlotNum) + ' امروز را بنویس...';
+
+        // 10 Time Pickers
+        const timesGrid = document.getElementById('g40-times-grid');
+        timesGrid.innerHTML = (g40.times || DEFAULT_G40_TIMES).map((t, idx) => `
+          <div class="rounded-xl bg-sand/70 p-2.5 flex flex-col gap-1 border border-gold-200/40">
+            <span class="text-[10px] font-bold text-muted">نوبت ${toPersianDigits(idx + 1)}</span>
+            <input type="time" data-g40-time-idx="${idx}" value="${escapeHtml(t)}" class="w-full rounded-lg border border-gold-200/70 bg-cream px-2 py-1 text-xs font-bold text-ink focus:outline-none" />
+          </div>
+        `).join('');
+
+        // Selected Day's Entries
+        const listEl = document.getElementById('g40-entries-list');
+        if (!dayEntries.length) {
+          listEl.innerHTML = '<div class="rounded-2xl bg-sand/60 p-5 text-center text-xs text-muted">هنوز شکرگذاری برای روز ' + toPersianDigits(selDay) + ' ثبت نکرده‌ای. اولین شکرگذاری را بنویس!</div>';
+        } else {
+          listEl.innerHTML = dayEntries.map((item, idx) => `
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-cream border border-gold-200/50 px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-[11px] font-bold">${toPersianDigits(idx + 1)}</span>
+                <div class="min-w-0">
+                  <p class="text-sm text-ink font-medium break-words">${escapeHtml(item.text)}</p>
+                  <span class="text-[10px] text-muted">ساعت ثبت: ${toPersianDigits(item.time || '')}</span>
+                </div>
+              </div>
+              <button type="button" data-delete-g40-entry="${selDay}:${item.id}" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition shrink-0 cursor-pointer" title="حذف">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+
+        // 40-Day Map
+        const daysGrid = document.getElementById('g40-days-grid');
+        let html = '';
+        for (let d = 1; d <= 40; d++) {
+          const count = Array.isArray(g40.days[String(d)]) ? g40.days[String(d)].length : 0;
+          const isComplete = count >= 10;
+          const isSelected = d === selDay;
+          let cls = 'bg-cream border-gold-200/70 text-ink hover:border-rose-400';
+          if (isComplete) {
+            cls = 'bg-rose-600 border-rose-600 text-white';
+          } else if (count > 0) {
+            cls = 'bg-gold-50 border-gold-400 text-gold-700';
+          }
+          if (isSelected) {
+            cls += ' ring-2 ring-gold-500 ring-offset-2';
+          }
+          html += `
+            <button type="button" data-g40-day="${d}" class="rounded-xl border py-2 px-1 text-center transition cursor-pointer ${cls}">
+              <div class="text-[11px] font-extrabold">${toPersianDigits(d)}</div>
+              <div class="text-[9px] opacity-85">${toPersianDigits(count)}/۱۰</div>
+            </button>
+          `;
+        }
+        daysGrid.innerHTML = html;
+      }
+
+      function renderSettings() {
+        applyTheme(state.settings.theme);
+
+        // Sound radios
+        const chosenSound = state.settings.alarmSound || 'calm_chime';
+        document.querySelectorAll('input[name="alarm-sound"]').forEach(r => {
+          r.checked = r.value === chosenSound;
+        });
+        document.querySelectorAll('.sound-option').forEach(row => {
+          const active = row.dataset.soundId === chosenSound;
+          row.classList.toggle('border-sage-500', active);
+          row.classList.toggle('border-transparent', !active);
+        });
+
+        // Custom sound display
+        const nameEl = document.getElementById('custom-sound-name');
+        const prevBtn = document.getElementById('preview-custom-sound-btn');
+        const clrBtn = document.getElementById('clear-custom-sound-btn');
+        if (state.settings.customSoundDataUrl) {
+          nameEl.textContent = 'زنگ انتخابی از گوشی: ' + (state.settings.customSoundName || 'فایل صوتی') + (chosenSound === 'custom' ? ' (فعال ✓)' : '');
+          prevBtn.classList.remove('hidden');
+          clrBtn.classList.remove('hidden');
+        } else {
+          nameEl.textContent = 'فایلی از گوشی انتخاب نشده است';
+          prevBtn.classList.add('hidden');
+          clrBtn.classList.add('hidden');
+        }
+
+        // Notification status
+        const notifStatus = document.getElementById('notif-status-text');
+        if (getNativeLocalNotifications()) {
+          notifStatus.textContent = 'حالت اپلیکیشن اندروید (پشتیبانی از آلارم پس‌زمینه فعال است ✓)';
+        } else if (!('Notification' in window)) {
+          notifStatus.textContent = 'مرورگر فعلی از نوتیفیکیشن سیستم پشتیبانی نمی‌کند (آلارم داخل برنامه فعال است)';
+        } else if (Notification.permission === 'granted') {
+          notifStatus.textContent = 'نوتیفیکیشن فعال است ✓';
+        } else if (Notification.permission === 'denied') {
+          notifStatus.textContent = 'مجوز نوتیفیکیشن در مرورگر مسدود شده است';
+        } else {
+          notifStatus.textContent = 'هنوز فعال نشده';
+        }
+
+        // Auto-delete select
+        const days = Number(state.settings.autoDeleteDays || 0);
+        const sel = document.getElementById('auto-delete-select');
+        const customWrap = document.getElementById('auto-delete-custom-wrap');
+        const customInput = document.getElementById('auto-delete-custom-days');
+        const presetValues = ['0', '1', '3', '7', '14', '30'];
+        if (presetValues.includes(String(days))) {
+          sel.value = String(days);
+          customWrap.classList.add('hidden');
+          customWrap.classList.remove('flex');
+        } else {
+          sel.value = 'custom';
+          customInput.value = days;
+          customWrap.classList.remove('hidden');
+          customWrap.classList.add('flex');
+        }
+
+        document.getElementById('auto-delete-status-label').textContent = days > 0
+          ? 'وضعیت فعلی: شکرگذاری روزانه، اتفاقات خوب، شکرگذاری سلامتی و تصویرسازی پس از ' + toPersianDigits(days) + ' روز به صورت خودکار پاک می‌شوند.'
+          : 'وضعیت فعلی: پاک‌سازی خودکار غیرفعال است و تمام نوشته‌های تو نگه داشته می‌شوند.';
+      }
+
+      function showAbundanceCelebration() {
+        const modal = document.getElementById('abundance-celebration-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        renderIcons();
+        if (true) {
+          launchConfetti({ particleCount: 110, spread: 85, origin: { y: 0.6 } });
+          setTimeout(() => launchConfetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } }), 350);
+          setTimeout(() => launchConfetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } }), 650);
+        }
+      }
+
+      // ==================== INTERACTIONS ====================
+
+      function switchTab(tab, sub) {
+        state.activeTab = tab;
+        if (sub && tab === 'journal') {
+          state.activeJournalSub = sub;
+        }
+        saveState();
+        renderNavigation();
+        if (tab === 'home') renderHome();
+        if (tab === 'planner') renderPlanner();
+        if (tab === 'journal') renderJournal();
+        if (tab === 'abundance') renderAbundance();
+        if (tab === 'gratitude40') renderGratitude40();
+        if (tab === 'settings') renderSettings();
+        renderIcons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Opening Modal Controls -> Always enters Home page
+      document.getElementById('welcome-close-btn').addEventListener('click', () => {
+        document.getElementById('welcome-modal').classList.add('hidden');
+        switchTab('home');
+      });
+      document.getElementById('welcome-next-quote-btn').addEventListener('click', () => {
+        state.quoteIndex = (state.quoteIndex + 1) % POSITIVE_QUOTES.length;
+        saveState();
+        renderDateAndQuotes();
+      });
+      document.getElementById('open-affirmation-btn').addEventListener('click', () => {
+        state.quoteIndex = (state.quoteIndex + 1) % POSITIVE_QUOTES.length;
+        saveState();
+        renderDateAndQuotes();
+        document.getElementById('welcome-modal').classList.remove('hidden');
+      });
+      document.getElementById('refresh-hero-quote').addEventListener('click', () => {
+        state.quoteIndex = (state.quoteIndex + 1) % POSITIVE_QUOTES.length;
+        saveState();
+        renderDateAndQuotes();
+      });
+
+      // Alarm Ring Modal Controls
+      document.getElementById('alarm-stop-btn').addEventListener('click', () => {
+        stopActiveAlarmAudio();
+        const modal = document.getElementById('alarm-ring-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('alarm-snooze-btn').addEventListener('click', () => {
+        stopActiveAlarmAudio();
+        const modal = document.getElementById('alarm-ring-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (snoozeTimeout) clearTimeout(snoozeTimeout);
+        if (lastAlarmPayload) {
+          const payload = Object.assign({}, lastAlarmPayload);
+          snoozeTimeout = setTimeout(() => {
+            triggerAlarm(payload.badge + ' (تکرار)', payload.title, payload.body);
+          }, 5 * 60 * 1000);
+        }
+        showToast('۵ دقیقه دیگر دوباره یادآوری می‌شود ⏰');
+      });
+
+      // Celebration Modal Controls
+      document.getElementById('celebration-close-btn').addEventListener('click', () => {
+        const modal = document.getElementById('abundance-celebration-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('show-celebration-again-btn').addEventListener('click', showAbundanceCelebration);
+
+      // Global Click Delegation
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-tab]');
+        if (navBtn) {
+          switchTab(navBtn.dataset.tab);
+          return;
+        }
+
+        const jumpBtn = e.target.closest('[data-jump-tab]');
+        if (jumpBtn) {
+          switchTab(jumpBtn.dataset.jumpTab, jumpBtn.dataset.jumpSub);
+          return;
+        }
+
+        const horizonBtn = e.target.closest('[data-horizon]');
+        if (horizonBtn) {
+          state.activeHorizon = horizonBtn.dataset.horizon;
+          saveState();
+          renderPlanner();
+          renderIcons();
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-plan-filter]');
+        if (filterBtn) {
+          state.planFilter = filterBtn.dataset.planFilter;
+          saveState();
+          renderPlanner();
+          renderIcons();
+          return;
+        }
+
+        const jsubBtn = e.target.closest('[data-jsub]');
+        if (jsubBtn) {
+          state.activeJournalSub = jsubBtn.dataset.jsub;
+          saveState();
+          renderJournal();
+          renderIcons();
+          return;
+        }
+
+        const toggleTaskAlarmBtn = e.target.closest('[data-toggle-task-alarm]');
+        if (toggleTaskAlarmBtn) {
+          const id = toggleTaskAlarmBtn.dataset.toggleTaskAlarm;
+          const item = (state.plans[state.activeHorizon] || []).find(t => t.id === id);
+          if (item) {
+            item.alarmEnabled = !item.alarmEnabled;
+            if (item.alarmEnabled && !item.alarmTime) item.alarmTime = '09:00';
+            saveState();
+            renderPlanner();
+            renderHome();
+            renderIcons();
+            showToast(item.alarmEnabled ? 'آلارم برای ساعت ' + toPersianDigits(item.alarmTime) + ' فعال شد ⏰' : 'آلارم این کار خاموش شد');
+          }
+          return;
+        }
+
+        const delPlanBtn = e.target.closest('[data-delete-plan]');
+        if (delPlanBtn) {
+          const id = delPlanBtn.dataset.deletePlan;
+          state.plans[state.activeHorizon] = (state.plans[state.activeHorizon] || []).filter(t => t.id !== id);
+          saveState();
+          renderPlanner();
+          renderHome();
+          renderIcons();
+          showToast('برنامه حذف شد');
+          return;
+        }
+
+        const delItemBtn = e.target.closest('[data-delete-item]');
+        if (delItemBtn) {
+          const parts = delItemBtn.dataset.deleteItem.split(':');
+          const key = parts[0];
+          const id = parts[1];
+          if (Array.isArray(state[key])) {
+            state[key] = state[key].filter(x => x.id !== id);
+            saveState();
+            renderJournal();
+            renderHome();
+            renderIcons();
+            showToast('مورد حذف شد');
+          }
+          return;
+        }
+
+        const delG40Btn = e.target.closest('[data-delete-g40-entry]');
+        if (delG40Btn) {
+          const parts = delG40Btn.dataset.deleteG40Entry.split(':');
+          const dayKey = parts[0];
+          const entryId = parts[1];
+          if (state.gratitude40.days[dayKey]) {
+            state.gratitude40.days[dayKey] = state.gratitude40.days[dayKey].filter(x => x.id !== entryId);
+            saveState();
+            renderGratitude40();
+            renderHome();
+            renderIcons();
+            showToast('شکرگذاری حذف شد');
+          }
+          return;
+        }
+
+        const healthChip = e.target.closest('[data-health-chip]');
+        if (healthChip) {
+          const input = document.getElementById('health-input');
+          input.value = healthChip.dataset.healthChip;
+          input.focus();
+          return;
+        }
+
+        const dayBtn = e.target.closest('[data-abundance-day]');
+        if (dayBtn) {
+          state.selectedAbundanceDay = Number(dayBtn.dataset.abundanceDay);
+          saveState();
+          renderAbundance();
+          renderIcons();
+          return;
+        }
+
+        const g40DayBtn = e.target.closest('[data-g40-day]');
+        if (g40DayBtn) {
+          state.gratitude40.selectedDay = Number(g40DayBtn.dataset.g40Day);
+          document.getElementById('g40-duplicate-warning').classList.add('hidden');
+          saveState();
+          renderGratitude40();
+          renderIcons();
+          return;
+        }
+
+        const themeBtn = e.target.closest('[data-theme-pick]');
+        if (themeBtn) {
+          applyTheme(themeBtn.dataset.themePick);
+          saveState();
+          showToast('تم برنامه تغییر کرد ✨');
+          return;
+        }
+
+        const previewBtn = e.target.closest('[data-preview-sound]');
+        if (previewBtn) {
+          previewAlarmSound(previewBtn.dataset.previewSound);
+          return;
+        }
+
+        const compassBtn = e.target.closest('[data-compass]');
+        if (compassBtn) {
+          const key = compassBtn.dataset.compass;
+          const g = COMPASS_GUIDANCE[key];
+          document.querySelectorAll('.compass-btn').forEach(b => {
+            const active = b.dataset.compass === key;
+            b.classList.toggle('bg-sage-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-sage-600', active);
+            b.classList.toggle('bg-cream', !active);
+          });
+          document.getElementById('compass-response').innerHTML = `
+            <p class="font-bold text-sage-700 mb-1">${g.title}</p>
+            <p class="text-sm text-ink leading-relaxed">${g.text}</p>
+          `;
+        }
+      });
+
+      // Change Delegation (Checkboxes, Task Alarm Times, G40 Times, Sound Radios)
+      document.addEventListener('change', (e) => {
+        if (e.target.matches('[data-toggle-plan]')) {
+          const id = e.target.dataset.togglePlan;
+          const list = state.plans[state.activeHorizon] || [];
+          const item = list.find(t => t.id === id);
+          if (item) {
+            item.done = e.target.checked;
+            saveState();
+            renderPlanner();
+            renderHome();
+            renderIcons();
+            if (item.done && list.every(t => t.done) ) {
+              launchConfetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+              showToast('آفرین! تمام برنامه‌های این بخش تکمیل شد ✨');
+            }
+          }
+        } else if (e.target.matches('[data-home-toggle-task]')) {
+          const id = e.target.dataset.homeToggleTask;
+          const item = (state.plans.daily || []).find(t => t.id === id);
+          if (item) {
+            item.done = e.target.checked;
+            saveState();
+            renderHome();
+            renderPlanner();
+          }
+        } else if (e.target.matches('[data-edit-task-time]')) {
+          const id = e.target.dataset.editTaskTime;
+          const item = (state.plans[state.activeHorizon] || []).find(t => t.id === id);
+          if (item) {
+            item.alarmTime = e.target.value;
+            item.alarmEnabled = Boolean(e.target.value);
+            saveState();
+            renderPlanner();
+            renderHome();
+            renderIcons();
+            showToast('ساعت آلارم روی ' + toPersianDigits(item.alarmTime) + ' تنظیم شد ⏰');
+          }
+        } else if (e.target.matches('[data-g40-time-idx]')) {
+          const idx = Number(e.target.dataset.g40TimeIdx);
+          if (!Number.isNaN(idx) && idx >= 0 && idx < 10) {
+            state.gratitude40.times[idx] = e.target.value;
+            saveState();
+            showToast('ساعت نوبت ' + toPersianDigits(idx + 1) + ' برای هر ۴۰ روز ذخیره شد ⏰');
+          }
+        } else if (e.target.matches('input[name="alarm-sound"]')) {
+          state.settings.alarmSound = e.target.value;
+          saveState();
+          renderSettings();
+          previewAlarmSound(e.target.value);
+          showToast('زنگ هشدار انتخاب شد');
+        }
+      });
+
+      // Home Quick Good Event Form
+      document.getElementById('home-quick-event-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('home-quick-event-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.goodEvents.unshift({
+          id: 'ev_' + Date.now(),
+          text,
+          mood: 'شادی و ذوق',
+          date: formatPersianDate(new Date()),
+          createdAt: Date.now()
+        });
+        input.value = '';
+        saveState();
+        renderHome();
+        renderJournal();
+        showToast('اتفاق خوب امروز ثبت شد ✨');
+      });
+
+      // Planner Add Form (with Alarm)
+      document.getElementById('planner-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('planner-task-input');
+        const priority = document.getElementById('planner-priority-select').value;
+        const alarmEnabled = document.getElementById('planner-alarm-toggle').checked;
+        const alarmTime = document.getElementById('planner-alarm-time').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.plans[state.activeHorizon].unshift({
+          id: 'p_' + Date.now(),
+          text,
+          priority,
+          done: false,
+          alarmEnabled: Boolean(alarmEnabled && alarmTime),
+          alarmTime: alarmEnabled ? alarmTime : ''
+        });
+        input.value = '';
+        document.getElementById('planner-alarm-toggle').checked = false;
+        saveState();
+        renderPlanner();
+        renderHome();
+        renderIcons();
+        showToast(alarmEnabled && alarmTime
+          ? 'برنامه با آلارم ساعت ' + toPersianDigits(alarmTime) + ' ثبت شد ⏰'
+          : 'به برنامه اضافه شد');
+      });
+
+      // Daily Note Save
+      document.getElementById('save-note-btn').addEventListener('click', () => {
+        const titleEl = document.getElementById('note-title-input');
+        const bodyEl = document.getElementById('note-body-input');
+        const title = titleEl.value.trim();
+        const body = bodyEl.value.trim();
+        if (!body && !pendingAudioUrl) {
+          showToast('لطفاً متنی بنویس یا صدایی ضبط کن');
+          return;
+        }
+        state.notes.unshift({
+          id: 'n_' + Date.now(),
+          title: title || 'یادداشت روزانه',
+          body,
+          date: formatPersianDate(new Date()),
+          createdAt: Date.now(),
+          audioUrl: pendingAudioUrl,
+          hasVoice: Boolean(pendingAudioUrl)
+        });
+        titleEl.value = '';
+        bodyEl.value = '';
+        clearPendingAudio();
+        saveState();
+        renderJournal();
+        renderIcons();
+        showToast('یادداشت روزانه ذخیره شد ✨');
+      });
+
+      // ==================== MICROPHONE: LIVE SPEECH-TO-TEXT & AUDIO RECORDING ====================
+
+      function showMicNotice(msg) {
+        const box = document.getElementById('mic-notice-box');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      function hideMicNotice() {
+        document.getElementById('mic-notice-box').classList.add('hidden');
+      }
+
+      function setMicStatus(text, isLive) {
+        const pill = document.getElementById('mic-status-pill');
+        pill.innerHTML = `<span class="h-2 w-2 rounded-full ${isLive ? 'bg-red-500 animate-pulse' : 'bg-sage-500'}"></span> ${text}`;
+        pill.className = isLive
+          ? 'inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700'
+          : 'inline-flex items-center gap-1.5 rounded-full bg-sage-50 px-3 py-1 text-xs font-semibold text-sage-700';
+      }
+
+      function clearPendingAudio() {
+        pendingAudioUrl = null;
+        const box = document.getElementById('pending-audio-box');
+        const player = document.getElementById('pending-audio-player');
+        player.removeAttribute('src');
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }
+
+      document.getElementById('clear-pending-audio').addEventListener('click', clearPendingAudio);
+
+      // Live Speech-to-Text (interimResults = true so text writes live as user speaks)
+      document.getElementById('btn-speech-to-text').addEventListener('click', () => {
+        hideMicNotice();
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showMicNotice('مرورگر فعلی از تبدیل مستقیم گفتار فارسی به متن پشتیبانی نمی‌کند. می‌توانید از دکمه «ضبط ویس صوتی» استفاده کنید یا متن را تایپ نمایید.');
+          return;
+        }
+
+        if (isListeningSpeech && recognition) {
+          recognition.stop();
+          return;
+        }
+
+        try {
+          const bodyEl = document.getElementById('note-body-input');
+          speechBaseText = bodyEl.value.trim();
+
+          recognition = new SpeechRecognition();
+          recognition.lang = 'fa-IR';
+          recognition.continuous = true;
+          recognition.interimResults = true;
+
+          recognition.onstart = () => {
+            isListeningSpeech = true;
+            document.getElementById('speech-btn-label').textContent = 'توقف تایپ صوتی';
+            document.getElementById('btn-speech-to-text').classList.add('recording-pulse', 'bg-red-50', 'text-red-700', 'border-red-300');
+            document.getElementById('speech-live-badge').classList.remove('hidden');
+            document.getElementById('speech-live-badge').classList.add('flex');
+            setMicStatus('در حال نوشتن زنده گفتار...', true);
+          };
+
+          recognition.onresult = (event) => {
+            let finalText = '';
+            let interimText = '';
+            for (let i = 0; i < event.results.length; i++) {
+              const piece = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                finalText += piece + ' ';
+              } else {
+                interimText += piece;
+              }
+            }
+            const combined = [speechBaseText, finalText.trim(), interimText.trim()]
+              .filter(Boolean)
+              .join(' ');
+            bodyEl.value = combined;
+            bodyEl.scrollTop = bodyEl.scrollHeight;
+          };
+
+          recognition.onerror = () => {
+            showMicNotice('دسترسی به میکروفن برای تایپ صوتی داده نشد یا در این محیط محدود شده است. لطفاً مجوز میکروفن مرورگر را بررسی کنید.');
+          };
+
+          recognition.onend = () => {
+            isListeningSpeech = false;
+            document.getElementById('speech-btn-label').textContent = 'تایپ صوتی زنده';
+            document.getElementById('btn-speech-to-text').classList.remove('recording-pulse', 'bg-red-50', 'text-red-700', 'border-red-300');
+            document.getElementById('speech-live-badge').classList.add('hidden');
+            document.getElementById('speech-live-badge').classList.remove('flex');
+            setMicStatus('میکروفن آماده', false);
+          };
+
+          recognition.start();
+        } catch (err) {
+          showMicNotice('امکان فعال‌سازی میکروفن در این لحظه وجود نداشت. می‌توانید یادداشت خود را به صورت متنی بنویسید.');
+        }
+      });
+
+      // Audio Voice Note Recording
+      document.getElementById('btn-record-audio').addEventListener('click', async () => {
+        hideMicNotice();
+        if (isRecordingAudio && mediaRecorder) {
+          mediaRecorder.stop();
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showMicNotice('ضبط صدا در این مرورگر پشتیبانی نمی‌شود. لطفاً از مرورگر کروم یا سافاری به‌روز استفاده کنید.');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            isRecordingAudio = false;
+            if (recordTimer) clearInterval(recordTimer);
+            stream.getTracks().forEach(t => t.stop());
+            document.getElementById('audio-btn-label').textContent = 'ضبط ویس صوتی';
+            document.getElementById('btn-record-audio').classList.remove('recording-pulse');
+            setMicStatus('میکروفن آماده', false);
+
+            if (audioChunks.length) {
+              const blob = new Blob(audioChunks, { type: 'audio/webm' });
+              pendingAudioUrl = URL.createObjectURL(blob);
+              const player = document.getElementById('pending-audio-player');
+              player.src = pendingAudioUrl;
+              const box = document.getElementById('pending-audio-box');
+              box.classList.remove('hidden');
+              box.classList.add('flex');
+              showToast('ویس صوتی ضبط شد — برای ذخیره، دکمه ذخیره یادداشت را بزن');
+            }
+          };
+
+          mediaRecorder.start();
+          isRecordingAudio = true;
+          recordSeconds = 0;
+          document.getElementById('btn-record-audio').classList.add('recording-pulse');
+          setMicStatus('در حال ضبط صدا...', true);
+          document.getElementById('audio-btn-label').textContent = 'توقف ضبط (۰ ثانیه)';
+          if (recordTimer) clearInterval(recordTimer);
+          recordTimer = setInterval(() => {
+            recordSeconds += 1;
+            document.getElementById('audio-btn-label').textContent =
+              'توقف ضبط (' + toPersianDigits(recordSeconds) + ' ثانیه)';
+          }, 1000);
+        } catch (err) {
+          showMicNotice('برای ضبط ویس صوتی، نیاز به اجازه دسترسی به میکروفن گوشی یا مرورگر است.');
+        }
+      });
+
+      // Journal Forms
+      document.getElementById('gratitude-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('gratitude-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.gratitudes.unshift({ id: 'g_' + Date.now(), text, date: formatPersianDate(new Date()), createdAt: Date.now() });
+        input.value = '';
+        saveState();
+        renderJournal();
+        renderHome();
+        renderIcons();
+        showToast('شکرگذاری امروز ثبت شد 💖');
+      });
+
+      document.getElementById('health-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('health-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.healthGratitudes.unshift({ id: 'h_' + Date.now(), text, date: formatPersianDate(new Date()), createdAt: Date.now() });
+        input.value = '';
+        saveState();
+        renderJournal();
+        renderHome();
+        renderIcons();
+        showToast('شکرگذاری سلامتی ثبت شد 🌿');
+      });
+
+      document.getElementById('events-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('event-input');
+        const mood = document.getElementById('event-mood-select').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.goodEvents.unshift({ id: 'e_' + Date.now(), text, mood, date: formatPersianDate(new Date()), createdAt: Date.now() });
+        input.value = '';
+        saveState();
+        renderJournal();
+        renderHome();
+        renderIcons();
+        showToast('اتفاق خوب ثبت شد ⭐');
+      });
+
+      document.getElementById('beautiful-image-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('beautiful-image-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.beautifulImages.unshift({ id: 'b_' + Date.now(), text, date: formatPersianDate(new Date()), createdAt: Date.now() });
+        input.value = '';
+        saveState();
+        renderJournal();
+        renderIcons();
+        showToast('تصویر زیبای تو ذخیره شد ✨');
+      });
+
+      document.getElementById('inspiring-self-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('inspiring-self-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.inspiringSelfImages.unshift({ id: 's_' + Date.now(), text, date: formatPersianDate(new Date()), createdAt: Date.now() });
+        input.value = '';
+        saveState();
+        renderJournal();
+        renderIcons();
+        showToast('تصویر الهام‌بخش تو ذخیره شد 🌟');
+      });
+
+      // 21-Day Abundance Day Form (triggers epic celebration on 21/21 completion)
+      document.getElementById('abundance-day-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sel = state.selectedAbundanceDay || 1;
+        const text = document.getElementById('abundance-spend-input').value.trim();
+        if (!text) {
+          showToast('لطفاً بنویس این مبلغ را صرف چه چیزهای لذت‌بخشی می‌کنی');
+          return;
+        }
+        const prevCount = Object.keys(state.abundance.completedDays || {}).length;
+        const wasNew = !state.abundance.completedDays[String(sel)];
+        state.abundance.completedDays[String(sel)] = {
+          text,
+          date: formatPersianDate(new Date())
+        };
+        const newCount = Object.keys(state.abundance.completedDays).length;
+
+        if (wasNew && sel < 21) {
+          state.selectedAbundanceDay = sel + 1;
+        }
+        saveState();
+        renderAbundance();
+        renderHome();
+        renderIcons();
+
+        if (newCount === 21 && prevCount < 21) {
+          showAbundanceCelebration();
+        } else {
+          if (true) {
+            launchConfetti({ particleCount: 60, spread: 70, origin: { y: 0.65 } });
+          }
+          showToast('روز ' + toPersianDigits(sel) + ' بازی فراوانی (' + toPersianDigits(abundanceAmountForDay(sel)) + ' میلیون) ثبت شد ✨');
+        }
+      });
+
+      // 40-Day Gratitude Guide Popup Controls
+      function openG40GuideModal() {
+        const listEl = document.getElementById('g40-guide-list');
+        listEl.innerHTML = sessionG40Suggestions.map((text, idx) => `
+          <button type="button" data-g40-pick-suggestion="${idx}" class="w-full text-right rounded-2xl bg-cream hover:bg-gold-50 border border-gold-200/60 px-3.5 py-2.5 flex items-start gap-2.5 transition cursor-pointer">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500 text-white text-[10px] font-bold mt-0.5">${toPersianDigits(idx + 1)}</span>
+            <span class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(text)}</span>
+          </button>
+        `).join('');
+        const modal = document.getElementById('g40-guide-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        renderIcons();
+      }
+
+      function closeG40GuideModal() {
+        const modal = document.getElementById('g40-guide-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('g40-guide-btn').addEventListener('click', openG40GuideModal);
+      document.getElementById('g40-guide-close-btn').addEventListener('click', closeG40GuideModal);
+      document.getElementById('g40-guide-close-x').addEventListener('click', closeG40GuideModal);
+      document.getElementById('g40-guide-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'g40-guide-modal') closeG40GuideModal();
+        const pickBtn = e.target.closest('[data-g40-pick-suggestion]');
+        if (pickBtn) {
+          const idx = Number(pickBtn.dataset.g40PickSuggestion);
+          const chosen = sessionG40Suggestions[idx];
+          if (chosen) {
+            const inputEl = document.getElementById('g40-entry-input');
+            inputEl.value = chosen;
+            inputEl.focus();
+            closeG40GuideModal();
+            showToast('پیشنهاد در کادر قرار گرفت — می‌توانی ویرایش یا ثبت کنی ✨');
+          }
+        }
+      });
+
+      // 40-Day Gratitude Challenge Controls
+      document.getElementById('g40-alarm-master-toggle').addEventListener('change', (e) => {
+        state.gratitude40.alarmEnabled = e.target.checked;
+        saveState();
+        renderGratitude40();
+        showToast(e.target.checked ? 'آلارم ۴۰ روزه شکرگذاری فعال شد ⏰' : 'آلارم ۴۰ روزه خاموش شد');
+      });
+
+      document.getElementById('g40-test-alarm-btn').addEventListener('click', () => {
+        triggerAlarm(
+          'تست چالش ۴۰ روزه شکرگذاری',
+          'وقت شکرگذاری غیرتکراری رسید! 💖',
+          'این یک نمونه از آلارم و نوتیفیکیشن است که در ساعات تنظیم‌شده برای هر ۴۰ روز اجرا می‌شود.'
+        );
+      });
+
+      document.getElementById('g40-entry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('g40-entry-input');
+        const warnEl = document.getElementById('g40-duplicate-warning');
+        const text = input.value.trim();
+        warnEl.classList.add('hidden');
+        if (!text) return;
+
+        const dayKey = String(state.gratitude40.selectedDay || 1);
+        if (!state.gratitude40.days[dayKey]) state.gratitude40.days[dayKey] = [];
+        const entries = state.gratitude40.days[dayKey];
+
+        if (entries.length >= 10) {
+          showToast('هر ۱۰ شکرگذاری این روز کامل شده! می‌توانی روز بعدی را انتخاب کنی ✨');
+          return;
+        }
+
+        // Anti-duplicate check within the same day
+        const norm = normalizePersianText(text);
+        const isDuplicate = entries.some(item => normalizePersianText(item.text) === norm);
+        if (isDuplicate) {
+          warnEl.classList.remove('hidden');
+          showToast('این شکرگذاری امروز تکراری است! یک مورد تازه بنویس');
+          return;
+        }
+
+        entries.push({
+          id: 'g40_' + Date.now(),
+          text,
+          time: formatClockHHMM(new Date()),
+          createdAt: Date.now()
+        });
+        input.value = '';
+        saveState();
+        renderGratitude40();
+        renderHome();
+        renderIcons();
+
+        if (entries.length === 10) {
+          if (window.confetti) launchConfetti({ particleCount: 80, spread: 75, origin: { y: 0.65 } });
+          showToast('فوق‌العاده! هر ۱۰ شکرگذاری روز ' + toPersianDigits(dayKey) + ' کامل شد 🌟');
+        } else {
+          showToast('شکرگذاری شماره ' + toPersianDigits(entries.length) + ' از ۱۰ ثبت شد 💖');
+        }
+      });
+
+      // Settings Controls
+      document.getElementById('custom-sound-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.settings.customSoundName = file.name;
+          state.settings.customSoundDataUrl = reader.result;
+          state.settings.alarmSound = 'custom';
+          saveState();
+          renderSettings();
+          showToast('زنگ هشدار از گوشی انتخاب و فعال شد 🎵');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('preview-custom-sound-btn').addEventListener('click', () => {
+        previewAlarmSound('custom');
+      });
+
+      document.getElementById('clear-custom-sound-btn').addEventListener('click', () => {
+        stopActiveAlarmAudio();
+        state.settings.customSoundName = '';
+        state.settings.customSoundDataUrl = '';
+        if (state.settings.alarmSound === 'custom') state.settings.alarmSound = 'calm_chime';
+        saveState();
+        renderSettings();
+        showToast('زنگ سفارشی حذف شد');
+      });
+
+      document.getElementById('request-notif-btn').addEventListener('click', async () => {
+        const nativePlugin = getNativeLocalNotifications();
+        if (nativePlugin) {
+          const granted = await requestNativeNotificationPermission();
+          if (granted) {
+            await syncNativeAndroidAlarms(false);
+            showToast('نوتیفیکیشن پس‌زمینه اندروید با موفقیت فعال شد 🔔');
+          } else {
+            showToast('لطفاً در تنظیمات گوشی مجوز نوتیفیکیشن برنامه را فعال کن');
+          }
+          renderSettings();
+          return;
+        }
+        if (!('Notification' in window)) {
+          showToast('مرورگر فعلی از نوتیفیکیشن سیستم پشتیبانی نمی‌کند');
+          return;
+        }
+        try {
+          const perm = await Notification.requestPermission();
+          renderSettings();
+          if (perm === 'granted') {
+            showToast('نوتیفیکیشن گوشی و مرورگر با موفقیت فعال شد 🔔');
+            fireBrowserNotification('نور و ارتعاش', 'نوتیفیکیشن یادآوری‌های قانون جذب فعال شد ✨');
+          } else {
+            showToast('مجوز نوتیفیکیشن تایید نشد');
+          }
+        } catch (e) {
+          showToast('امکان درخواست نوتیفیکیشن در این محیط وجود نداشت');
+        }
+      });
+
+      document.getElementById('test-full-alarm-btn').addEventListener('click', async () => {
+        if (getNativeLocalNotifications()) {
+          const ok = await scheduleNativeTestNotification(
+            '⏰ تست آلارم پس‌زمینه نور و ارتعاش',
+            'اگر برنامه را ببندی، این نوتیفیکیشن ۴ ثانیه بعد روی گوشی ظاهر می‌شود ✨'
+          );
+          if (ok) showToast('نوتیفیکیشن آزمایشی اندروید برای ۴ ثانیه بعد تنظیم شد 🔔');
+        }
+        triggerAlarm(
+          'تست زنگ هشدار',
+          'آلارم نور و ارتعاش آماده است! ⏰',
+          'زنگ انتخابی تو به همراه نوتیفیکیشن در ساعات تنظیم‌شده دقیقاً به همین شکل اجرا می‌شود.'
+        );
+      });
+
+      document.getElementById('auto-delete-select').addEventListener('change', (e) => {
+        const customWrap = document.getElementById('auto-delete-custom-wrap');
+        if (e.target.value === 'custom') {
+          customWrap.classList.remove('hidden');
+          customWrap.classList.add('flex');
+        } else {
+          customWrap.classList.add('hidden');
+          customWrap.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('save-auto-delete-btn').addEventListener('click', () => {
+        const selVal = document.getElementById('auto-delete-select').value;
+        let days = 0;
+        if (selVal === 'custom') {
+          days = Math.max(1, Math.min(365, Number(document.getElementById('auto-delete-custom-days').value) || 7));
+        } else {
+          days = Number(selVal) || 0;
+        }
+        state.settings.autoDeleteDays = days;
+        saveState();
+        const removed = runAutoCleanup(true);
+        renderSettings();
+        renderJournal();
+        renderHome();
+        renderIcons();
+        showToast(days > 0
+          ? 'پاک‌سازی خودکار روی ' + toPersianDigits(days) + ' روز تنظیم شد' + (removed ? ' (' + toPersianDigits(removed) + ' مورد قدیمی پاک شد)' : '')
+          : 'پاک‌سازی خودکار غیرفعال شد');
+      });
+
+      // Reset Confirmation Modal (shared for 21-day Abundance & 40-day Gratitude)
+      const confirmModal = document.getElementById('confirm-modal');
+      function openConfirmModal(title, desc, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-desc').textContent = desc;
+        pendingConfirmAction = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+
+      document.getElementById('reset-abundance-btn').addEventListener('click', () => {
+        openConfirmModal(
+          'شروع مجدد بازی فراوانی؟',
+          'با شروع مجدد، پیشرفت ۲۱ روز قبلی پاک می‌شود و می‌توانید دوره جدید بازی فراوانی را از روز اول (۵ میلیون تومان) آغاز کنید.',
+          () => {
+            state.abundance.completedDays = {};
+            state.selectedAbundanceDay = 1;
+            saveState();
+            renderAbundance();
+            renderHome();
+            renderIcons();
+            showToast('بازی فراوانی از روز اول آغاز شد 🌟');
+          }
+        );
+      });
+
+      document.getElementById('reset-g40-btn').addEventListener('click', () => {
+        openConfirmModal(
+          'شروع مجدد چالش ۴۰ روزه؟',
+          'با شروع مجدد، شکرگذاری‌های ۴۰ روز قبلی پاک می‌شوند (تنظیمات ساعت‌ها و آلارم تو حفظ خواهد شد).',
+          () => {
+            state.gratitude40.days = {};
+            state.gratitude40.selectedDay = 1;
+            saveState();
+            renderGratitude40();
+            renderHome();
+            renderIcons();
+            showToast('چالش ۴۰ روزه از روز اول آغاز شد 💖');
+          }
+        );
+      });
+
+      document.getElementById('confirm-reset-no').addEventListener('click', () => {
+        pendingConfirmAction = null;
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+
+      document.getElementById('confirm-reset-yes').addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        if (typeof fn === 'function') fn();
+      });
+
+      // Init: run auto-cleanup, force Home tab after welcome quote, start alarm watcher
+      runAutoCleanup(true);
+      state.activeTab = 'home';
+      renderAll();
+      setInterval(checkScheduledAlarms, 5000);
+      syncNativeAndroidAlarms(true);
+    })();
+  </script>
+</body>
+</html>

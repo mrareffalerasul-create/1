@@ -1,0 +1,28 @@
+{
+  "name": "نور و ارتعاش — قانون جذب و برنامه‌ریزی روزانه",
+  "short_name": "نور و ارتعاش",
+  "description": "اپلیکیشن قانون جذب، برنامه‌ریزی و آلارم پس‌زمینه، تمرین و یادداشت صوتی، بازی فراوانی ۲۱ روزه و چالش ۴۰ روزه شکرگذاری",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#FAF8F5",
+  "theme_color": "#174B47",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
